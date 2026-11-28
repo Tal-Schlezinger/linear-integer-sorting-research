@@ -1,0 +1,70 @@
+AP1Count.lean
+Compaction.lean
+FlagWord.lean
+FusionRank.lean
+Padding.lean
+Projection.lean
+SBCode.lean
+===== Sortproofs/V62/AP1Count.lean
+no forbidden tokens
+exit=0
+  'V62.AP1.ap1_count_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.AP1.ap1_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.AP1.ap1_count_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V62/Compaction.lean
+no forbidden tokens
+exit=0
+  'V62.Compaction.blk_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Compaction.compaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V62/FlagWord.lean
+no forbidden tokens
+exit=0
+  'V62.FlagWord.flagWord_testBit_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FlagWord.flagWord_testBit_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FlagWord.flagWord_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FlagWord.testBit_flagWord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V62/FusionRank.lean
+no forbidden tokens
+exit=0
+  'V62.FusionRank.proj_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FusionRank.testBit_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FusionRank.outside_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FusionRank.rank_eq_fusionCount_dstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FusionRank.exists_nbr_dstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FusionRank.fusion_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FusionRank.fusion_rank_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.FusionRank.nbr_ne_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V62/Padding.lean
+no forbidden tokens
+exit=0
+  'V62.Padding.msb_spread_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Padding.spread_lt_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Padding.spread_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Padding.spread_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Padding.prefix_separates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Padding.R_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Padding.r_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Padding.rho_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V62/Projection.lean
+no forbidden tokens
+exit=0
+  'V62.Projection.key_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Projection.proj_lt_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Projection.proj_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Projection.proj_strictMonoOn_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V62.Projection.fibre_convex_on' does not depend on any axioms
+  'V62.Projection.fibre_convex' does not depend on any axioms
+  'V62.Projection.fibre_ordConnected' depends on axioms: [propext]
+===== Sortproofs/V62/SBCode.lean
+no forbidden tokens
+exit=0
+  'SBCode.SB1_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.SB1_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.SB1_order_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.SB1_injective_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.SB2_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.SB2_monotone_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.SB2_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.SB2_at_most_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SBCode.lex_iff_val_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK_DONE

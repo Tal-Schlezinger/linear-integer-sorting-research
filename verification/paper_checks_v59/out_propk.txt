@@ -1,0 +1,63 @@
+Part 1 (exhaustive w=4, lam=1, relaxed): 131068 runs of Procedure K, 1048544 ranks, all equal to bisect
+  instances 819046, single-leaf instances 236330, block-leaf instances 678, follower records 137548
+  runs with singles 117805, runs with block leaves 678, runs with rho > lam^2 130796
+  splits 582038 (in 130796 runs), lower instances 485828
+  max radix passes per sort 4; max frontier/|X| 1.000
+  K2 (shape A): max Sigma/(|X|(ceil(log L)+1)) = 1.000, max Sigma/(|X|(2+2log(1+rho/lam))) = 0.363
+  K3 (shape D): max Sigma/sum(4+3log(1+pi/lam)) = 0.251, max Sigma/(4 sum(1+log(1+pi/lam))) = 0.208
+  (lam=1 is outside Lemma K3's hypothesis; cases above its bound: 0)
+Part 1 (exhaustive w=4, lam=2, relaxed): 131068 runs of Procedure K, 1048544 ranks, all equal to bisect
+  instances 545328, single-leaf instances 0, block-leaf instances 416412, follower records 87144
+  runs with singles 0, runs with block leaves 130878, runs with rho > lam^2 0
+  splits 128916 (in 128916 runs), lower instances 386112
+  max radix passes per sort 6; max frontier/|X| 1.000
+  K2 (shape A): max Sigma/(|X|(ceil(log L)+1)) = 1.000, max Sigma/(|X|(2+2log(1+rho/lam))) = 0.390
+  K3 (shape D): max Sigma/sum(4+3log(1+pi/lam)) = 0.228, max Sigma/(4 sum(1+log(1+pi/lam))) = 0.195
+  K3 proof steps (revision 2) checked in 65518 shape-D runs; max Sigma/charge bound = 1.000, max Sigma/intermediate bound = 1.000, max i_x = 2
+Part 1 (exhaustive w=4, lam=3, relaxed): 131068 runs of Procedure K, 1048544 ranks, all equal to bisect
+  instances 231092, single-leaf instances 0, block-leaf instances 118428, follower records 203280
+  runs with singles 0, runs with block leaves 118428, runs with rho > lam^2 0
+  splits 112664 (in 112664 runs), lower instances 0
+  max radix passes per sort 6; max frontier/|X| 1.000
+  K2 (shape A): max Sigma/(|X|(ceil(log L)+1)) = 1.000, max Sigma/(|X|(2+2log(1+rho/lam))) = 0.353
+  K3 (shape D): max Sigma/sum(4+3log(1+pi/lam)) = 0.196, max Sigma/(4 sum(1+log(1+pi/lam))) = 0.177
+  K3 proof steps (revision 2) checked in 65518 shape-D runs; max Sigma/charge bound = 1.000, max Sigma/intermediate bound = 1.000, max i_x = 1
+Part 1 (exhaustive w=4, lam=4): 131068 runs of Procedure K, 1048544 ranks, all equal to bisect
+  instances 131036, single-leaf instances 0, block-leaf instances 131036, follower records 0
+  runs with singles 0, runs with block leaves 131036, runs with rho > lam^2 0
+  splits 0 (in 0 runs), lower instances 0
+  max radix passes per sort 5; max frontier/|X| 1.000
+  K2 (shape A): max Sigma/(|X|(ceil(log L)+1)) = 1.000, max Sigma/(|X|(2+2log(1+rho/lam))) = 0.378
+  K3 (shape D): max Sigma/sum(4+3log(1+pi/lam)) = 0.201, max Sigma/(4 sum(1+log(1+pi/lam))) = 0.189
+  K3 proof steps (revision 2) checked in 65518 shape-D runs; max Sigma/charge bound = 1.000, max Sigma/intermediate bound = 1.000, max i_x = 1
+Part 1 time 85.0 s
+Part 2 (random, within hypotheses): 60000 runs of Procedure K, 1294002 ranks, all equal to bisect
+  instances 198915, single-leaf instances 7274, block-leaf instances 110109, follower records 73945
+  runs with singles 1117, runs with block leaves 47023, runs with rho > lam^2 1322
+  splits 81532 (in 24490 runs), lower instances 84749
+  max radix passes per sort 7; max frontier/|X| 1.000
+  K2 (shape A): max Sigma/(|X|(ceil(log L)+1)) = 1.000, max Sigma/(|X|(2+2log(1+rho/lam))) = 0.783
+  K3 (shape D): max Sigma/sum(4+3log(1+pi/lam)) = 0.630, max Sigma/(4 sum(1+log(1+pi/lam))) = 0.520
+  K3 proof steps (revision 2) checked in 24226 shape-D runs; max Sigma/charge bound = 1.000, max Sigma/intermediate bound = 1.000, max i_x = 5
+Part 2 time 33.8 s
+Part 3 (relaxed, many blocks/singles, w in {64,128}): 3600 runs of Procedure K, 438954 ranks, all equal to bisect
+  instances 234006, single-leaf instances 37294, block-leaf instances 17320, follower records 117298
+  runs with singles 2751, runs with block leaves 1958, runs with rho > lam^2 2834
+  splits 179392 (in 3532 runs), lower instances 103913
+  max radix passes per sort 11; max frontier/|X| 1.000
+  K2 (shape A): max Sigma/(|X|(ceil(log L)+1)) = 1.000, max Sigma/(|X|(2+2log(1+rho/lam))) = 0.737
+  K3 (shape D): max Sigma/sum(4+3log(1+pi/lam)) = 0.608, max Sigma/(4 sum(1+log(1+pi/lam))) = 0.493
+  K3 proof steps (revision 2) checked in 1800 shape-D runs; max Sigma/charge bound = 1.000, max Sigma/intermediate bound = 1.000, max i_x = 7
+Part 3 time 8.8 s
+Part 4 (revision 2): near-tight instances inside the hypotheses of Proposition K
+  K3 family lam=7 i*=4: |X|=124 (|S|=60, |Q|=64), w=66, rho=57, I=5, Sigma=580; Sigma/sum(4+3log(1+pi/lam)) = 0.4228; Sigma/(4 sum(1+log(1+pi/lam))) = 0.3486, i.e. Sigma/sum(1+log(1+pi/lam)) = 1.3943; Sigma/charge bound = 0.8735; Sigma/intermediate bound = 0.8430; per-instance checks on
+  K3 family lam=9 i*=5: |X|=508 (|S|=148, |Q|=360), w=156, rho=145, I=6, Sigma=4528; Sigma/sum(4+3log(1+pi/lam)) = 0.6632; Sigma/(4 sum(1+log(1+pi/lam))) = 0.5374, i.e. Sigma/sum(1+log(1+pi/lam)) = 2.1496; Sigma/charge bound = 0.9561; Sigma/intermediate bound = 0.9441; per-instance checks on
+  K3 family lam=12 i*=5: |X|=4096 (|S|=196, |Q|=3900), w=207, rho=193, I=6, Sigma=50506; Sigma/sum(4+3log(1+pi/lam)) = 0.9136; Sigma/(4 sum(1+log(1+pi/lam))) = 0.7400, i.e. Sigma/sum(1+log(1+pi/lam)) = 2.9600; Sigma/charge bound = 0.9946; Sigma/intermediate bound = 0.9931; per-instance checks on
+  K3 family lam=13 i*=5: |X|=8192 (|S|=212, |Q|=7980), w=224, rho=209, I=6, Sigma=103532; Sigma/sum(4+3log(1+pi/lam)) = 0.9360; Sigma/(4 sum(1+log(1+pi/lam))) = 0.7581, i.e. Sigma/sum(1+log(1+pi/lam)) = 3.0325; Sigma/charge bound = 0.9971; Sigma/intermediate bound = 0.9963; per-instance checks on
+  K3 family lam=17 i*=6: |X|=131066 (|S|=548, |Q|=130518), w=563, rho=545, I=7, Sigma=2087936; Sigma/sum(4+3log(1+pi/lam)) = 0.9797; Sigma/(4 sum(1+log(1+pi/lam))) = 0.7830, i.e. Sigma/sum(1+log(1+pi/lam)) = 3.1318; Sigma/charge bound = 0.9997; Sigma/intermediate bound = 0.9996; per-instance checks off
+  K3 family lam=33 i*=7: |X|=131044 (|S|=2116, |Q|=128928), w=2130, rho=2113, I=8, Sigma=2449198; Sigma/sum(4+3log(1+pi/lam)) = 0.9776; Sigma/(4 sum(1+log(1+pi/lam))) = 0.7736, i.e. Sigma/sum(1+log(1+pi/lam)) = 3.0946; Sigma/charge bound = 0.9989; Sigma/intermediate bound = 0.9987; per-instance checks off
+  largest Sigma/sum(4+3log(1+pi/lam)) = 0.9797; largest Sigma/sum(1+log(1+pi/lam)) = 3.1318 (so the constant C = 4 of Lemma K3 cannot be replaced by anything below 3.13)
+  K2 depth form attained with a split: S=[0, 2, 4, 8, 16], Q=[1, 12], lam=3, w=5: rho=4, Sigma=14 = |X|(ceil(log L)+1) = 14; closed form 31.11 (ratio 0.450)
+Part 4 time 10.3 s
+total time 137.9 s
+exit 0

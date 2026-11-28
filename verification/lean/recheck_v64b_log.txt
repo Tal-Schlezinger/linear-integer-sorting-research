@@ -1,0 +1,111 @@
+HSTCore.lean
+Mate1.lean
+PackedCompare.lean
+PackedShift.lean
+PrefixCode.lean
+Seg.lean
+===== Sortproofs/V64B/HSTCore.lean
+no forbidden tokens
+exit=0
+  'V64B.HSTCore.BR_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.BR_mono_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.ST_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.ST_count_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.card_straddlers_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.CALLS' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.CALLS_try' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.CALLS_failed_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.tryPass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.tryPass_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.try_list_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.try_p_eq_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.FD' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.HSTCore.FD_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64B/Mate1.lean
+no forbidden tokens
+exit=0
+  'V64B.Mate1.mate1_eq_sort' depends on axioms: [propext, Quot.sound]
+  'V64B.Mate1.mate1_correct' depends on axioms: [propext, Quot.sound]
+  'V64B.Mate1.check_sound' depends on axioms: [propext, Quot.sound]
+  'V64B.Mate1.steps16_perm' depends on axioms: [propext, Quot.sound]
+  'V64B.Mate1.steps16_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.mate1_eq_steps16' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.lt_iff_of_nonnested' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.block_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.mem_block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.exact_block_eq_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.exact_unit_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.c_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.group_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.scan_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.acceptor_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.accepted_iff_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.greedy_nonnested' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Mate1.gext_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64B/PackedCompare.lean
+no forbidden tokens
+exit=0
+  'Sortproofs.V64B.PackedCompare.card_consistent_le_prod_factorial' depends on axioms: [propext,
+  'Sortproofs.V64B.PackedCompare.prod_factorial_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.card_consistent_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.factorial_le_card_leaves_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.leaves_ge_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PTree.leaves_le_pow_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PTree.logb_le_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PTree.depth_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PCTree.factorial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PCTree.exists_cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PCTree.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.stirling_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PCTree.lower_bound_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Sortproofs.V64B.PackedCompare.PCTree.lower_bound_natSqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64B/PackedShift.lean
+no forbidden tokens
+exit=0
+  'V64B.PackedShift.lane_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PackedShift.lemma_DS' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PackedShift.lane_shift_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PackedShift.compress_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PackedShift.lemma_CP' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PackedShift.lemma_CP_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PackedShift.ds_X_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PackedShift.cp_V_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64B/PrefixCode.lean
+no forbidden tokens
+exit=0
+  'V64B.PrefixCode.nested_or_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaA_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaA_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.card_boundaries_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaA'' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaA'_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.card_PY_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.cset_empty_only_at_sentinel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.belowSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.belowSet_sentinel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.len_from_two_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaC_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.lemmaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.IsUnitCode.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.RS.lemmaC_RS' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.PrefixCode.RS.lemmaC_RS_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64B/Seg.lean
+no forbidden tokens
+exit=0
+  'V64B.Seg.lemma_SEG' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.card_items' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.value_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.card_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.isSegmentation_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.card_items_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.invariant_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.private_alive_materialised' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.card_le_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.SEG_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.SEG_rec_with_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.SEG_rec_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.mat_subset_alive' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64B.Seg.alive_not_materialised' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK_DONE

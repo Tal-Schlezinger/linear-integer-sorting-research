@@ -1,0 +1,10 @@
+check_d6.py: exit 0, 24.3 s
+check_propk.py: exit 0, 138.0 s
+check_propk_within.py: exit 0, 220.2 s
+check_sorts.py: exit 0, 8.8 s
+check_bprime.py: exit 0, 11.4 s
+check_bprime_real.py: exit 0, 60.5 s
+check_numeric.py: exit 0, 27.1 s
+check_r1.py: exit 0, 5.8 s
+check_r2.py: exit 0, 0.8 s
+check_r3.py: exit 0, 24.2 s

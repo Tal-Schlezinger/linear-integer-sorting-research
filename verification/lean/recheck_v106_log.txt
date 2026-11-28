@@ -1,0 +1,56 @@
+L1_clayoutCL4.lean
+L2_ccodedF1.lean
+L3_a1inactiveA11.lean
+L4_a1inactiveA12.lean
+===== Sortproofs/V106/L1_clayoutCL4.lean
+no forbidden tokens
+exit=0
+  'V106.balanced_count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.card_servable_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.modelV_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.modelV_randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.Tstar_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.modelV_Tstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V106/L2_ccodedF1.lean
+no forbidden tokens
+exit=0
+  'V106.static_coded_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.F1_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.F1_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.F1_randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.F1_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.F1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V106/L3_a1inactiveA11.lean
+no forbidden tokens
+exit=0
+  'V106.packed_sub_no_underflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.packed_sub_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.packed_sub_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.packed_sub_coeff_lt' depends on axioms: [propext, Quot.sound]
+  'V106.packed_sub_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.packed_sub_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.packed_sub_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.full_mask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.and_full_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.P6_all_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V106/L4_a1inactiveA12.lean
+no forbidden tokens
+exit=0
+  'V106.A12.and_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.F_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.lemmaS_no_underflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.lemmaS_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.lemmaS_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.lemmaS_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.lemmaS_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.lemmaS_field_testBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.crop_no_underflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.crop_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.crop_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.unmasked_delta_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.unmasked_delta_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.active_rule_on_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.gap_mask_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.active_repunit_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V106.A12.active_repunit_needed_note' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK_DONE

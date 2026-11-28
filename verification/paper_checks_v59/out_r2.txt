@@ -1,0 +1,4 @@
+(A) rejection draws: K and V independent, V uniform on [0,z): exhaustive for 2 <= z <= 16 and up to 3 trials; closed form for 2 <= z <= 4096 and up to 12 trials; max E[K] = 2^c/z = 1.9990 < 2
+(B) Fisher-Yates prefix: for all n <= 7 and 0 <= s <= n (35 cases) every s-subset arises from exactly s! sequences of accepted values, so the sample is uniform and a function of the accepted values only
+time 0.7 s
+exit 0

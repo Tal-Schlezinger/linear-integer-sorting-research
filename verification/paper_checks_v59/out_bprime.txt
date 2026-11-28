@@ -1,0 +1,10 @@
+Lemma 8.1: 2000 (set, m) cases with w <= 8: definition = Patricia form, R_1 = R, monotone, subsets, r_m <= max(0,n/m-1), outliers; all hold
+B' runs: 884 sorts (n from 40 to 2500, m in 2..16, several sample sizes), outputs equal sorted(D)
+  Lemma 8.2 checked on 642 samples; Lemmas B1, B2, B3 asserted in every run; 144884 buckets checked
+  largest number of sample words in a bucket observed: 15 (bound m-1); runs with empty S' (only possible if s < m): 16
+  ranks of step B3 by Procedure K (shape A): 601782, all equal to bisect
+  largest r(S')/r_m(D) observed: 1.000 (Lemma B1: <= 1)
+Corollary 8.6 (outliers): 200 runs with |E| < m outliers above a random core; R_m(D) subset R(D0) and sorts correct
+Proposition T: 1500 random splitter sets (any size): R_(q*+1)(D) subset R(S') holds in all
+time 11.3 s
+exit 0

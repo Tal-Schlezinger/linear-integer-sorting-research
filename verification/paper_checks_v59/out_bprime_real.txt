@@ -1,0 +1,34 @@
+eps=1/10: b^4 = 10000, e_eps = 15, n_eps = max(b^4, 2^e_eps) = 32768; test of Lemma 8.5(c) = definition for all n <= 65537
+eps=1/20: b^4 = 160000, e_eps = 13, n_eps = max(b^4, 2^e_eps) = 160000; test of Lemma 8.5(c) = definition for all n <= 320001
+  eps=1/10 n=32768 random         ell=15 lam=15 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=787 r(S')=13 r_m(D)=19 Gamma=108 max bucket=75 buckets=4267 Sigma/n=1.00 splits=0
+  eps=1/10 n=32768 core+outliers  ell=15 lam=15 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=783 r(S')=14 r_m(D)=19 Gamma=120 max bucket=82 buckets=4224 Sigma/n=1.00 splits=0
+  eps=1/10 n=32768 clustered      ell=15 lam=15 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=793 r(S')=26 r_m(D)=27 Gamma=126 max bucket=82 buckets=4289 Sigma/n=1.79 splits=1
+  eps=1/10 n=32768 manypos        ell=15 lam=15 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=787 r(S')=41 r_m(D)=58 Gamma=105 max bucket=63 buckets=4257 Sigma/n=1.51 splits=2
+  eps=1/10 n=32769 random         ell=15 lam=16 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=789 r(S')=13 r_m(D)=18 Gamma=101 max bucket=103 buckets=4320 Sigma/n=1.00 splits=0
+  eps=1/10 n=32769 core+outliers  ell=15 lam=16 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=793 r(S')=13 r_m(D)=20 Gamma=154 max bucket=84 buckets=4335 Sigma/n=1.00 splits=0
+  eps=1/10 n=32769 clustered      ell=15 lam=16 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=791 r(S')=24 r_m(D)=26 Gamma=104 max bucket=88 buckets=4231 Sigma/n=1.74 splits=1
+  eps=1/10 n=32769 manypos        ell=15 lam=16 t=11 q=2048 m=2 s=2185 Gamma0=468 k'=791 r(S')=40 r_m(D)=61 Gamma=116 max bucket=181 buckets=4226 Sigma/n=1.54 splits=2
+  eps=1/10 n=45000 random         ell=15 lam=16 t=11 q=2048 m=2 s=3000 Gamma0=483 k'=1084 r(S')=14 r_m(D)=19 Gamma=138 max bucket=92 buckets=5889 Sigma/n=1.00 splits=0
+  eps=1/10 n=45000 core+outliers  ell=15 lam=16 t=11 q=2048 m=2 s=3000 Gamma0=483 k'=1079 r(S')=15 r_m(D)=19 Gamma=156 max bucket=107 buckets=5889 Sigma/n=1.00 splits=0
+  eps=1/10 n=45000 clustered      ell=15 lam=16 t=11 q=2048 m=2 s=3000 Gamma0=483 k'=1092 r(S')=25 r_m(D)=27 Gamma=120 max bucket=98 buckets=5841 Sigma/n=1.77 splits=1
+  eps=1/10 n=45000 manypos        ell=15 lam=16 t=11 q=2048 m=2 s=3000 Gamma0=483 k'=1081 r(S')=40 r_m(D)=60 Gamma=115 max bucket=64 buckets=5829 Sigma/n=1.55 splits=2
+  eps=1/10 n=65535 random         ell=15 lam=16 t=11 q=2048 m=2 s=4369 Gamma0=500 k'=1561 r(S')=14 r_m(D)=20 Gamma=161 max bucket=125 buckets=8524 Sigma/n=1.00 splits=0
+  eps=1/10 n=65535 core+outliers  ell=15 lam=16 t=11 q=2048 m=2 s=4369 Gamma0=500 k'=1564 r(S')=14 r_m(D)=20 Gamma=123 max bucket=108 buckets=8560 Sigma/n=1.00 splits=0
+  eps=1/10 n=65535 clustered      ell=15 lam=16 t=11 q=2048 m=2 s=4369 Gamma0=500 k'=1570 r(S')=24 r_m(D)=26 Gamma=142 max bucket=98 buckets=8492 Sigma/n=1.75 splits=1
+  eps=1/10 n=65535 manypos        ell=15 lam=16 t=11 q=2048 m=2 s=4369 Gamma0=500 k'=1584 r(S')=45 r_m(D)=61 Gamma=129 max bucket=64 buckets=8565 Sigma/n=1.53 splits=2
+  eps=1/10 n=65536 random         ell=16 lam=16 t=12 q=4096 m=4 s=4096 Gamma0=533 k'=683 r(S')=12 r_m(D)=16 Gamma=144 max bucket=132 buckets=4616 Sigma/n=1.00 splits=0
+  eps=1/10 n=65536 core+outliers  ell=16 lam=16 t=12 q=4096 m=4 s=4096 Gamma0=533 k'=670 r(S')=12 r_m(D)=16 Gamma=116 max bucket=147 buckets=4559 Sigma/n=1.00 splits=0
+  eps=1/10 n=65536 clustered      ell=16 lam=16 t=12 q=4096 m=4 s=4096 Gamma0=533 k'=676 r(S')=22 r_m(D)=25 Gamma=126 max bucket=162 buckets=4538 Sigma/n=1.66 splits=1
+  eps=1/10 n=65536 manypos        ell=16 lam=16 t=12 q=4096 m=4 s=4096 Gamma0=533 k'=652 r(S')=28 r_m(D)=55 Gamma=126 max bucket=125 buckets=4424 Sigma/n=1.56 splits=1
+  eps=1/10 n=100000 random         ell=16 lam=17 t=12 q=4096 m=3 s=6250 Gamma0=553 k'=1416 r(S')=14 r_m(D)=18 Gamma=164 max bucket=176 buckets=8962 Sigma/n=1.00 splits=0
+  eps=1/10 n=100000 core+outliers  ell=16 lam=17 t=12 q=4096 m=3 s=6250 Gamma0=553 k'=1413 r(S')=13 r_m(D)=18 Gamma=147 max bucket=110 buckets=8875 Sigma/n=1.00 splits=0
+  eps=1/10 n=100000 clustered      ell=16 lam=17 t=12 q=4096 m=3 s=6250 Gamma0=553 k'=1397 r(S')=23 r_m(D)=25 Gamma=134 max bucket=136 buckets=8732 Sigma/n=1.67 splits=1
+  eps=1/10 n=100000 manypos        ell=16 lam=17 t=12 q=4096 m=3 s=6250 Gamma0=553 k'=1410 r(S')=36 r_m(D)=59 Gamma=201 max bucket=122 buckets=8861 Sigma/n=1.46 splits=2
+  eps=1/20 n=160000 random         ell=17 lam=18 t=14 q=16384 m=12 s=9412 Gamma0=612 k'=516 r(S')=10 r_m(D)=14 Gamma=130 max bucket=336 buckets=4403 Sigma/n=1.00 splits=0
+  eps=1/20 n=160000 core+outliers  ell=17 lam=18 t=14 q=16384 m=12 s=9412 Gamma0=612 k'=515 r(S')=10 r_m(D)=14 Gamma=164 max bucket=331 buckets=4380 Sigma/n=1.00 splits=0
+  eps=1/20 n=160000 clustered      ell=17 lam=18 t=14 q=16384 m=12 s=9412 Gamma0=612 k'=520 r(S')=19 r_m(D)=23 Gamma=210 max bucket=389 buckets=4412 Sigma/n=1.44 splits=1
+  eps=1/20 n=160000 manypos        ell=17 lam=18 t=14 q=16384 m=12 s=9412 Gamma0=612 k'=463 r(S')=12 r_m(D)=48 Gamma=148 max bucket=366 buckets=4113 Sigma/n=1.00 splits=0
+runs: 28, all outputs equal sorted(D), all assertions held
+max Gamma/Gamma0 = 0.363; max bucket/(q-1) = 0.0884; max r(S')/r_m(D) = 0.963
+time 60.4 s
+exit 0

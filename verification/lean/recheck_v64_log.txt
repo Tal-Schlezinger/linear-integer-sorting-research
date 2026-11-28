@@ -1,0 +1,76 @@
+L1_lpm_IV.lean
+L2_rs2t_GEN.lean
+L3_rs2t_RSS.lean
+L4_bb1rsuht_TW.lean
+L5_universal_RES.lean
+L6_wild_MATE.lean
+===== Sortproofs/V64/L1_lpm_IV.lean
+no forbidden tokens
+exit=0
+  'V64.LpmIV.interval_property' depends on axioms: [propext, Quot.sound]
+  'V64.LpmIV.interval_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.LpmIV.interval_lemma_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64/L2_rs2t_GEN.lean
+no forbidden tokens
+exit=0
+  'RS2TGen.prob_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TGen.gen_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TGen.V_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TGen.V_is_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64/L3_rs2t_RSS.lean
+no forbidden tokens
+exit=0
+  'RS2TSS.a1_lt_iff_lex' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.a1_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.aDown_unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.T_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.a1_lt_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.a1Of_eq_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.tail_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.diff_unit_first_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.same_unit_first_diff' depends on axioms: [propext, Quot.sound]
+  'RS2TSS.group_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.key_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.unit_order_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RS2TSS.key_at_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64/L4_bb1rsuht_TW.lean
+no forbidden tokens
+exit=0
+  'V64.Bb1RsuhtTW.tau_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.Bb1RsuhtTW.top_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.Bb1RsuhtTW.top_window_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.Bb1RsuhtTW.q_eq_max' depends on axioms: [propext, Quot.sound]
+===== Sortproofs/V64/L5_universal_RES.lean
+no forbidden tokens
+exit=0
+  'V64.UniversalRES.not_isolated_of_q_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.window_start_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.mod_eq_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.q_ge_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.isolated_of_unique_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.uniqueLow_subset_iso_subset_qge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.strict_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.strict_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.iso_not_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.iso_alone_in_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.iso_diff_sample_subset_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.UniversalRES.residual_not_subset_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V64/L6_wild_MATE.lean
+no forbidden tokens
+exit=0
+  'V64.WildMATE.mate_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.mate_output_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.lt_iff_algLt_of_nonnested' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.greedy_nonnested' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.c_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.group_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.same_group_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.field_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.field_of_le' depends on axioms: [propext, Quot.sound]
+  'V64.WildMATE.field_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.unit_groups_extend_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.exact_group_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.exact_group_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V64.WildMATE.card_top_bit_differs' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK_DONE

@@ -1,0 +1,35 @@
+part 1 [SPEC parameters]: w=4, all sets S, all words not in S: 65534 rank steps, 524272 ranks, all equal to brute force. MASKSORT calls: 131068; branches: {'mergesort(n<n0)': 74736, 'terminal(step1)': 56332}; max rounds=0; failed groups=0/0; terminal ties=0  (2s)
+part 1 [overrides {'n0': 2, 'T': 1, 'g': 2, 'm': 3, 'ell': 99, 'b': 1, 'd': 1, 'batch_min': 2, 'bb2': 'bypass'}]: w=4, all sets S, all words not in S: 65534 rank steps, 524272 ranks, all equal to brute force. MASKSORT calls: 131068; branches: {'mergesort(n<n0)': 32, 'terminal(step1)': 240, 'rounds': 130796}; max rounds=3; failed groups=0/571298; terminal ties=0  (16s)
+part 2 [SPEC]: random rank steps, w in (8,16,64,200): 1920 rank steps, 471308 ranks, all equal to brute force. MASKSORT calls: 3840; branches: {'terminal(step1)': 1662, 'mergesort(n<n0)': 1784, 'rounds': 394}; max rounds=1; K max=2; failed groups=0/7866; terminal ties=3738
+part 2 [g=2,T=4,m=64,ell=40]: random rank steps, w in (8,16,64,200): 1920 rank steps, 472923 ranks, all equal to brute force. MASKSORT calls: 3840; branches: {'mergesort(n<n0)': 1776, 'rounds': 1929, 'terminal(step1)': 135}; max rounds=3; K max=2; failed groups=0/5283; terminal ties=5204
+part 2 [g=4,T=3,m=n,ell=wide]: random rank steps, w in (8,16,64,200): 1920 rank steps, 463023 ranks, all equal to brute force. MASKSORT calls: 3840; branches: {'mergesort(n<n0)': 1881, 'rounds': 1959}; max rounds=2; K max=2; failed groups=0/1959; terminal ties=2653
+   (6s)
+part 3: 542 full doubling sorts, all outputs equal sorted(input), every rank of every round equal to brute force (194s)
+   [SPEC] sorts=238 doubling rounds=665 ranks checked=117951 MASKSORT calls=1330 branches={'terminal(step1)': 587, 'rounds': 591, 'BB2(stand-in)': 8, 'mergesort(n<n0)': 144} max rounds=2 K max=3 failed groups=0/74694 terminal ties=5680
+   [g=2,T=4,m=64,ell=40] sorts=238 doubling rounds=665 ranks checked=117929 MASKSORT calls=1330 branches={'rounds': 1151, 'mergesort(n<n0)': 144, 'terminal(step1)': 35} max rounds=10 K max=3 failed groups=0/8227 terminal ties=4996
+   [g=4,T=3,m=n,ell=wide] sorts=66 doubling rounds=231 ranks checked=102879 MASKSORT calls=462 branches={'rounds': 462} max rounds=6 K max=3 failed groups=0/462 terminal ties=2471
+
+   families with n = 4096 keys (SPEC parameters): per family: w, max r(S_i), MASKSORT branches, max rounds, sum of squared bucket sizes / n
+     v48 uniform_64                 n= 4096 w=    64 max r(S_i)=   23 w>=(log n)^3: False branches={'rounds': 8} K max=1 max rounds=1 failed groups=0 sumsq/n=2.44 [0.9s]
+     v48 uniform_256                n= 4096 w=   256 max r(S_i)=   23 w>=(log n)^3: False branches={'rounds': 8} K max=1 max rounds=1 failed groups=0 sumsq/n=2.39 [1.3s]
+     v48 uniform_4096               n= 4096 w=  4096 max r(S_i)=   23 w>=(log n)^3: True  branches={'rounds': 8} K max=1 max rounds=1 failed groups=0 sumsq/n=2.45 [17.2s]
+     v48 sorted_256                 n= 4096 w=   256 max r(S_i)=   22 w>=(log n)^3: False branches={'rounds': 8} K max=1 max rounds=1 failed groups=0 sumsq/n=2.35 [1.4s]
+     v48 duplicates_9_values        n=    9 w=   200 max r(S_i)=    0 w>=(log n)^3: None  branches={} K max=0 max rounds=0 failed groups=0 sumsq/n=0.00 [0.0s]
+     v48 repeated_digit (A)         n= 4096 w=   432 max r(S_i)=   12 w>=(log n)^3: False branches={'terminal(step1)': 8} K max=0 max rounds=0 failed groups=0 sumsq/n=2.33 [1.7s]
+     v48 rank_parity (B)            n= 4096 w=    48 max r(S_i)=   12 w>=(log n)^3: False branches={'terminal(step1)': 8} K max=0 max rounds=0 failed groups=0 sumsq/n=2.47 [0.4s]
+     v48 two_populations            n= 4096 w=    49 max r(S_i)=   13 w>=(log n)^3: False branches={'terminal(step1)': 8} K max=0 max rounds=0 failed groups=0 sumsq/n=2.40 [0.3s]
+     v48 outliers_wide              n= 4096 w=   170 max r(S_i)=   30 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=1 failed groups=0 sumsq/n=2.46 [1.0s]
+     v48 recursive_subtree          n= 4096 w=  9993 max r(S_i)= 1072 w>=(log n)^3: True  branches={'rounds': 8} K max=3 max rounds=2 failed groups=0 sumsq/n=2.33 [19.2s]
+     v49 F_h (BFS)                  n= 4096 w=  4095 max r(S_i)= 2735 w>=(log n)^3: True  branches={'rounds': 4, 'BB2(stand-in)': 4} K max=3 max rounds=2 failed groups=0 sumsq/n=2.50 [1.7s]
+     v50 D_h (preorder)             n= 4096 w=  4095 max r(S_i)= 2735 w>=(log n)^3: True  branches={'rounds': 4, 'BB2(stand-in)': 4} K max=3 max rounds=2 failed groups=0 sumsq/n=2.33 [1.7s]
+     v50 random_block w=h^2         n= 4096 w=   142 max r(S_i)=  103 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=2 failed groups=0 sumsq/n=2.45 [1.7s]
+     v50 random_block w=h^1.5       n= 4096 w=    41 max r(S_i)=   33 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=1 failed groups=0 sumsq/n=2.44 [0.9s]
+     v50 regions sqrt               n= 4096 w=   256 max r(S_i)=  223 w>=(log n)^3: False branches={'rounds': 8} K max=3 max rounds=2 failed groups=0 sumsq/n=2.41 [2.1s]
+     v50 regions cuberoot           n= 4096 w=   256 max r(S_i)=  124 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=2 failed groups=0 sumsq/n=2.38 [2.1s]
+     v51 block_ordered beta=h       n= 4096 w=   144 max r(S_i)=  109 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=2 failed groups=0 sumsq/n=2.39 [1.9s]
+     v51 noisy_descent s=4          n= 4096 w=    96 max r(S_i)=   66 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=2 failed groups=0 sumsq/n=2.47 [1.6s]
+     v51 noisy_descent s=h/2        n= 4096 w=   144 max r(S_i)=   87 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=2 failed groups=0 sumsq/n=2.45 [1.7s]
+     v51 shifted_bands Q=2          n= 4096 w=    78 max r(S_i)=   77 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=2 failed groups=0 sumsq/n=2.35 [1.4s]
+     v51 shifted_bands Q=4          n= 4096 w=   296 max r(S_i)=  278 w>=(log n)^3: False branches={'rounds': 8} K max=3 max rounds=2 failed groups=0 sumsq/n=2.46 [2.1s]
+     v52 spread_blocks k0=4 W=h^2   n= 4096 w=   144 max r(S_i)=  144 w>=(log n)^3: False branches={'rounds': 8} K max=2 max rounds=2 failed groups=0 sumsq/n=2.44 [1.6s]
+exit 0

@@ -1,0 +1,9 @@
+(A) Lemma 8.1(d) steps (i), (ii) and the counting: 589815 (set, m) cases (all non-empty subsets of 4-bit words, m = 1..9), all hold; bound n/m - 1 attained in 21471
+(B) example after Corollary 8.6: root at position 63 with sides (1024, 1); r_2 = 9, r_4 = 8, r_8 = 7
+(C) Corollary 7.3(b): 4000 random multisets (w in {8,16,32,64}, n <= 300, multiplicities up to 30n): all inequalities hold; max (N + n log(1+Bbar/log n)) / (N log(2 + B_AN/(N log N))) = 1.294 (claim <= 3); same with the sum of Theorem D: 1.275
+(D) Lemma D8: exact expectation over all k-subsets, 2 <= N <= 14, N/2 <= k < N (49 pairs): max E[sum |B_j|^2]/N = 1.1667 (claim <= 2); for k < N/2 the ratio reaches 8.357
+(E) Lemma D2: 3000 random (P, b) with ceil(r/b) chunks of at most 2^b patterns; 60000 projections equal to the definition
+(F) Lemmas D3, D4: 3000 random sets: max formula, R(A) from adjacent pairs, pi_P strictly increasing for random P containing R(A)
+(G) stripped-key baseline: 3000 random sets: r(A) <= w_A and all words agree on the bits >= w_A
+time 5.8 s
+exit 0

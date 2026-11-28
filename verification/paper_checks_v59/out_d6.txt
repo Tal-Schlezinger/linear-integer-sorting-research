@@ -1,0 +1,9 @@
+Part 1, w=1: 5 pairs (F,P), 4 ranks, all correct
+Part 1, w=2: 33 pairs (F,P), 76 ranks, all correct
+Part 1, w=3: 473 pairs (F,P), 2280 ranks, all correct
+Part 1, w=4: 77561 pairs (F,P), 660368 ranks, all correct
+Part 1 total: 78072 pairs, 662728 ranks
+Part 2, w=5: 222530 pairs (F,P), 6232542 ranks, all correct
+Part 3, random w in {8,16,32,64,128}: 6000 pairs (F,P), 281807 ranks, all correct
+time 24.3 s
+exit 0

@@ -1,0 +1,29 @@
+157 tasks, 10 processes
+== w=3 all masks/sets/multipliers, 432 settings
+   runs=533952  words sorted=2116087  branches={'mergesort(n<n0)': 44928, 'rounds': 466560, 'terminal(step1)': 22464}
+   rounds histogram (runs that entered the rounds): {1: 271908, 2: 167049, 3: 25512, 4: 2091}
+   groups=1143728  failed groups=53604 (identical signature 50486, class check 3118; all 53604 collisions were in untruncated windows)  runs with a failure=50255  words re-sorted by mergesort=176190
+   word-rounds=2268099  terminal instances=221638  terminal ties=669  max types in a run=4
+== w=4 all masks/sets/multipliers, 9 settings
+   runs=4799304  words sorted=39496001  branches={'mergesort(n<n0)': 5760, 'rounds': 4251248, 'terminal(step1)': 542296}
+   rounds histogram (runs that entered the rounds): {1: 1682287, 2: 1407913, 3: 997403, 4: 148976, 5: 14669}
+   groups=9678834  failed groups=857102 (identical signature 813706, class check 43396; all 857102 collisions were in untruncated windows)  runs with a failure=805737  words re-sorted by mergesort=5599719
+   word-rounds=49259983  terminal instances=6348022  terminal ties=58605  max types in a run=6
+== w=5 all masks/multipliers, 7 settings
+   runs=2316496  words sorted=16094725  branches={'mergesort(n<n0)': 27104, 'rounds': 2244192, 'terminal(step1)': 45200}
+   rounds histogram (runs that entered the rounds): {1: 849574, 2: 868975, 3: 431865, 4: 80808, 5: 12970}
+   groups=4342886  failed groups=176221 (identical signature 147056, class check 29165; all 176221 collisions were in untruncated windows)  runs with a failure=176221  words re-sorted by mergesort=1691166
+   word-rounds=22541897  terminal instances=3302773  terminal ties=43339  max types in a run=8
+== w=6 6 masks, all multipliers, 5 settings
+   runs=2789440  words sorted=16404094  branches={'mergesort(n<n0)': 18560, 'rounds': 2368512, 'terminal(step1)': 402368}
+   rounds histogram (runs that entered the rounds): {1: 981745, 2: 655931, 3: 482468, 4: 237783, 5: 10583, 6: 2}
+   groups=4387777  failed groups=216624 (identical signature 205435, class check 11189; all 216624 collisions were in untruncated windows)  runs with a failure=199165  words re-sorted by mergesort=1160243
+   word-rounds=21470744  terminal instances=2948763  terminal ties=48936  max types in a run=10
+== w=8 gap masks, all multipliers, 5 settings
+   runs=1927680  words sorted=9555077  branches={'mergesort(n<n0)': 40960, 'rounds': 1886720}
+   rounds histogram (runs that entered the rounds): {1: 413366, 2: 904842, 3: 414168, 4: 112221, 5: 39968, 6: 2155}
+   groups=2542032  failed groups=194951 (identical signature 166724, class check 28227; all 194951 collisions were in untruncated windows)  runs with a failure=194951  words re-sorted by mergesort=1396202
+   word-rounds=15649610  terminal instances=558903  terminal ties=895  max types in a run=6
+TOTAL runs=12366872 words=83665984 failed groups=1498502 ties=152444  time=560.3s
+ALL OUTPUTS EQUAL sorted(input); ALL ASSERTIONS HELD
+exit 0

@@ -1,0 +1,15 @@
+(A) the near-tight family of Remark K3tight, built from the text of Section 9
+  lam=7 i*=4: |X|=124 (|S|=60, |Q|=64), t=8, w=66, rho=57, I=5; Sigma=580 = closed form 580; Sigma/sum(4+3log(1+pi/lam))=0.4228; Sigma/sum(1+log(1+pi/lam))=1.3943; spine instances as stated
+  lam=9 i*=5: |X|=508 (|S|=148, |Q|=360), t=36, w=156, rho=145, I=6; Sigma=4528 = closed form 4528; Sigma/sum(4+3log(1+pi/lam))=0.6632; Sigma/sum(1+log(1+pi/lam))=2.1496; spine instances as stated
+  lam=12 i*=5: |X|=4096 (|S|=196, |Q|=3900), t=300, w=207, rho=193, I=6; Sigma=50506 = closed form 50506; Sigma/sum(4+3log(1+pi/lam))=0.9136; Sigma/sum(1+log(1+pi/lam))=2.9600
+  lam=13 i*=5: |X|=8192 (|S|=212, |Q|=7980), t=570, w=224, rho=209, I=6; Sigma=103532 = closed form 103532; Sigma/sum(4+3log(1+pi/lam))=0.9360; Sigma/sum(1+log(1+pi/lam))=3.0325
+  lam=17 i*=6: |X|=131066 (|S|=548, |Q|=130518), t=7251, w=563, rho=545, I=7; Sigma=2087936 = closed form 2087936; Sigma/sum(4+3log(1+pi/lam))=0.9797; Sigma/sum(1+log(1+pi/lam))=3.1318
+  lam=33 i*=7: |X|=131044 (|S|=2116, |Q|=128928), t=3792, w=2130, rho=2113, I=8; Sigma=2449198 = closed form 2449198; Sigma/sum(4+3log(1+pi/lam))=0.9776; Sigma/sum(1+log(1+pi/lam))=3.0946
+  variant lam=17 i*=6 with no query word below the word of S: Sigma=131066 = |X|; Sigma/sum(1+log(1+pi/lam))=0.1966
+(B) the equality case of Section 9
+  shape A: P=[13,12,10,9], splits=1, Sigma=14 = |X|(ceil(log L)+1) = 14, ranks [3, 1]
+  shape D: P=[13,12,10,9], splits=1, Sigma=14 = |X|(ceil(log L)+1) = 14, ranks [3, 1]
+  upper parts (x >> 10): 34,735,318 -> 0; 1196 -> 1; 7401 -> 7; 12820 -> 12; 3976 -> 3 (unflagged): upper instance of size 5, lower instance {735 | 318} with offset 1
+(C) max of 2^ceil(log z)/z over 2 <= z <= 4096: 1.999024 at z=2049 (< 2)
+all assertions held
+exit 0

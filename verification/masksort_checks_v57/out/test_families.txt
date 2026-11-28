@@ -1,0 +1,339 @@
+330 (family, h, mask) cases, up to 4 MASKSORT runs each
+all 1008 outputs equal sorted(input); all assertions held; wall time 89s
+
+branch counts per setting: {('bypass', 'rounds'): 18, ('o1', 'mergesort(n<n0)'): 16, ('o1', 'rounds'): 314, ('o2', 'mergesort(n<n0)'): 16, ('o2', 'rounds'): 314, ('spec', 'BB2(stand-in)'): 18, ('spec', 'mergesort(n<n0)'): 16, ('spec', 'rounds'): 258, ('spec', 'terminal(step1)'): 38}
+max rounds: SPEC 2  bypass 2  g=2,T=4,m=64: 11  g=4,T=3,m=n: 6
+failed groups (all settings): 0
+
+Detail for h = 12 (n = 4096 keys); K/g/m/ell are the SPEC's values:
+  v48 uniform_64                 R(sample n/log n)    w=   64 rho=   17 distinct= 4036 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[4036]
+      g=2,T=4,m=64: rounds=3 words/round=[4036, 3972, 3553] | g=4,T=3,m=n: rounds=2 words/round=[4036, 3803]
+  v48 uniform_64                 R(sample n/2)        w=   64 rho=   21 distinct= 4094 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[4094]
+      g=2,T=4,m=64: rounds=3 words/round=[4094, 4030, 2856] | g=4,T=3,m=n: rounds=2 words/round=[4094, 4093]
+  v48 uniform_64                 R(A)                 w=   64 rho=   23 distinct= 4096 K=1 g=2 m=64 ell=36
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=3 words/round=[4096, 4032, 2815] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4095]
+  v48 uniform_64                 varying q(A)         w=   64 rho=   64 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 188]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3968, 3747, 3425] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3966]
+  v48 uniform_64                 random half of q(A)  w=   64 rho=   32 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3836, 3399] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 2550]
+  v48 uniform_256                R(sample n/log n)    w=  256 rho=   18 distinct= 4070 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[4070]
+      g=2,T=4,m=64: rounds=3 words/round=[4070, 4006, 3535] | g=4,T=3,m=n: rounds=2 words/round=[4070, 4069]
+  v48 uniform_256                R(sample n/2)        w=  256 rho=   21 distinct= 4094 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[4094]
+      g=2,T=4,m=64: rounds=3 words/round=[4094, 4030, 2778] | g=4,T=3,m=n: rounds=2 words/round=[4094, 4093]
+  v48 uniform_256                R(A)                 w=  256 rho=   23 distinct= 4096 K=1 g=2 m=64 ell=36
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=3 words/round=[4096, 4032, 2831] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4095]
+  v48 uniform_256                varying q(A)         w=  256 rho=  256 distinct= 4096 K=3 g=8 m=2 ell=22
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 3968, 3904, 3840, 3640, 3321] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 4094, 3973]
+  v48 uniform_256                random half of q(A)  w=  256 rho=  146 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3968, 3904, 3823, 3107] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 4094, 1616]
+  v48 uniform_4096               R(sample n/log n)    w= 4096 rho=   17 distinct= 4038 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[4038]
+      g=2,T=4,m=64: rounds=3 words/round=[4038, 3974, 3555] | g=4,T=3,m=n: rounds=2 words/round=[4038, 3833]
+  v48 uniform_4096               R(sample n/2)        w= 4096 rho=   20 distinct= 4091 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[4091]
+      g=2,T=4,m=64: rounds=3 words/round=[4091, 4027, 3141] | g=4,T=3,m=n: rounds=2 words/round=[4091, 4090]
+  v48 uniform_4096               R(A)                 w= 4096 rho=   23 distinct= 4096 K=1 g=2 m=64 ell=36
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=3 words/round=[4096, 4032, 2842] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4095]
+  v48 uniform_4096               varying q(A)         w= 4096 rho= 4096 distinct= 4096 K=3 g=8 m=2 ell=26
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=11 words/round=[4096, 4032, 3968, 3904, 3840, 3776, 3712, 3648, 3584, 3424, 3101] | g=4,T=3,m=n: rounds=6 words/round=[4096, 4095, 4094, 4093, 4092, 3938]
+  v48 uniform_4096               random half of q(A)  w= 4096 rho= 2049 distinct= 4096 K=3 g=8 m=2 ell=25
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=10 words/round=[4096, 4032, 3968, 3904, 3840, 3776, 3712, 3648, 3506, 2982] | g=4,T=3,m=n: rounds=6 words/round=[4096, 4095, 4094, 4093, 4092, 2805]
+  v48 sorted_256                 R(sample n/log n)    w=  256 rho=   16 distinct= 3979 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[3979]
+      g=2,T=4,m=64: rounds=3 words/round=[3979, 3916, 3640] | g=4,T=3,m=n: rounds=2 words/round=[3979, 3978]
+  v48 sorted_256                 R(sample n/2)        w=  256 rho=   20 distinct= 4090 K=1 g=2 m=63 ell=36
+      SPEC: rounds=1 words/round=[4090]
+      g=2,T=4,m=64: rounds=3 words/round=[4090, 4026, 3365] | g=4,T=3,m=n: rounds=2 words/round=[4090, 4089]
+  v48 sorted_256                 R(A)                 w=  256 rho=   22 distinct= 4096 K=1 g=2 m=64 ell=36
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=3 words/round=[4096, 4032, 2991] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4095]
+  v48 sorted_256                 varying q(A)         w=  256 rho=  256 distinct= 4096 K=3 g=8 m=2 ell=22
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 3968, 3904, 3840, 3604, 3327] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 4094, 3976]
+  v48 sorted_256                 random half of q(A)  w=  256 rho=  124 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3968, 3904, 3673, 3297] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 4094, 2731]
+  v48 duplicates_9_values        R(sample n/log n)    w=  200 rho=    1 distinct=    2 
+      SPEC: mergesort(n<n0)
+      g=2,T=4,m=64: mergesort(n<n0) | g=4,T=3,m=n: mergesort(n<n0)
+  v48 duplicates_9_values        R(sample n/2)        w=  200 rho=    3 distinct=    6 
+      SPEC: mergesort(n<n0)
+      g=2,T=4,m=64: mergesort(n<n0) | g=4,T=3,m=n: mergesort(n<n0)
+  v48 duplicates_9_values        R(A)                 w=  200 rho=    4 distinct=    9 
+      SPEC: mergesort(n<n0)
+      g=2,T=4,m=64: mergesort(n<n0) | g=4,T=3,m=n: mergesort(n<n0)
+  v48 duplicates_9_values        varying q(A)         w=  200 rho=  199 distinct=    9 
+      SPEC: mergesort(n<n0)
+      g=2,T=4,m=64: mergesort(n<n0) | g=4,T=3,m=n: mergesort(n<n0)
+  v48 duplicates_9_values        random half of q(A)  w=  200 rho=   98 distinct=    9 
+      SPEC: mergesort(n<n0)
+      g=2,T=4,m=64: mergesort(n<n0) | g=4,T=3,m=n: mergesort(n<n0)
+  v48 repeated_digit (A)         R(sample n/log n)    w=  432 rho=   12 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4089]
+  v48 repeated_digit (A)         R(sample n/2)        w=  432 rho=   12 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4090]
+  v48 repeated_digit (A)         R(A)                 w=  432 rho=   12 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4089]
+  v48 repeated_digit (A)         varying q(A)         w=  432 rho=  432 distinct= 4096 K=3 g=8 m=2 ell=22
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3890, 2948, 606] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3150, 4]
+  v48 repeated_digit (A)         random half of q(A)  w=  432 rho=  224 distinct= 4096 K=3 g=8 m=2 ell=21
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3840, 2688, 384] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 2950]
+  v48 rank_parity (B)            R(sample n/log n)    w=   48 rho=   12 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4088]
+  v48 rank_parity (B)            R(sample n/2)        w=   48 rho=   12 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4088]
+  v48 rank_parity (B)            R(A)                 w=   48 rho=   12 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 4091]
+  v48 rank_parity (B)            varying q(A)         w=   48 rho=   48 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 1984, 1920] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 2040]
+  v48 rank_parity (B)            random half of q(A)  w=   48 rho=   19 distinct=   32 K=2 g=4 m=2 ell=17
+      SPEC: rounds=1 words/round=[32]
+      g=2,T=4,m=64: rounds=3 words/round=[32, 31, 30] | g=4,T=3,m=n: rounds=2 words/round=[32, 31]
+  v48 two_populations            R(sample n/log n)    w=   49 rho=   13 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 1565]
+  v48 two_populations            R(sample n/2)        w=   49 rho=   13 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 1518]
+  v48 two_populations            R(A)                 w=   49 rho=   13 distinct= 4096 
+      SPEC: terminal(step1)
+      g=2,T=4,m=64: rounds=2 words/round=[4096, 4032] | g=4,T=3,m=n: rounds=2 words/round=[4096, 1179]
+  v48 two_populations            varying q(A)         w=   49 rho=   48 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3966, 3901] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 1654]
+  v48 two_populations            random half of q(A)  w=   49 rho=   22 distinct=   20 K=2 g=4 m=2 ell=17
+      SPEC: rounds=1 words/round=[20]
+      g=2,T=4,m=64: rounds=3 words/round=[20, 19, 16] | g=4,T=3,m=n: rounds=2 words/round=[20, 19]
+  v48 outliers_wide              R(sample n/log n)    w=  170 rho=   16 distinct= 3851 K=1 g=2 m=62 ell=36
+      SPEC: rounds=1 words/round=[3851]
+      g=2,T=4,m=64: rounds=3 words/round=[3851, 3790, 3580] | g=4,T=3,m=n: rounds=2 words/round=[3851, 3850]
+  v48 outliers_wide              R(sample n/2)        w=  170 rho=   30 distinct= 4093 K=2 g=4 m=7 ell=24
+      SPEC: rounds=1 words/round=[4093]
+      g=2,T=4,m=64: rounds=4 words/round=[4093, 4029, 3895, 2595] | g=4,T=3,m=n: rounds=3 words/round=[4093, 4092, 3367]
+  v48 outliers_wide              R(A)                 w=  170 rho=   35 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3868, 3285] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3331]
+  v48 outliers_wide              varying q(A)         w=  170 rho=  132 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3968, 3899, 3779, 2966] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 4086, 3242]
+  v48 outliers_wide              random half of q(A)  w=  170 rho=   69 distinct= 4089 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[4089, 3504]
+      g=2,T=4,m=64: rounds=5 words/round=[4089, 4025, 3961, 3428, 3251] | g=4,T=3,m=n: rounds=3 words/round=[4089, 4088, 3486]
+  v48 recursive_subtree          R(sample n/log n)    w= 9993 rho=  315 distinct= 1069 K=3 g=8 m=2 ell=22
+      SPEC: rounds=2 words/round=[1069, 534]
+      g=2,T=4,m=64: rounds=7 words/round=[1069, 1052, 875, 512, 200, 51, 9] | g=4,T=3,m=n: rounds=4 words/round=[1069, 1068, 664, 161]
+  v48 recursive_subtree          R(sample n/2)        w= 9993 rho=  981 distinct= 3809 K=3 g=8 m=2 ell=23
+      SPEC: rounds=2 words/round=[3809, 1904]
+      g=2,T=4,m=64: rounds=8 words/round=[3809, 3749, 3212, 2098, 882, 229, 42, 6] | g=4,T=3,m=n: rounds=5 words/round=[3809, 3808, 2512, 659, 62]
+  v48 recursive_subtree          R(A)                 w= 9993 rho= 1170 distinct= 4096 K=3 g=8 m=2 ell=24
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=9 words/round=[4096, 4032, 3534, 2443, 1128, 339, 63, 12, 1] | g=4,T=3,m=n: rounds=5 words/round=[4096, 4095, 2772, 760, 89]
+  v48 recursive_subtree          varying q(A)         w= 9993 rho= 1170 distinct= 4096 K=3 g=8 m=2 ell=24
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=9 words/round=[4096, 4032, 3530, 2436, 1125, 338, 63, 12, 2] | g=4,T=3,m=n: rounds=5 words/round=[4096, 4095, 2776, 756, 86]
+  v48 recursive_subtree          random half of q(A)  w= 9993 rho=  577 distinct= 2050 K=3 g=8 m=2 ell=23
+      SPEC: rounds=2 words/round=[2050, 1025]
+      g=2,T=4,m=64: rounds=8 words/round=[2050, 2017, 1784, 1296, 754, 365, 174, 71] | g=4,T=3,m=n: rounds=5 words/round=[2050, 2049, 1506, 650, 114]
+  v49 F_h (BFS)                  R(sample n/log n)    w= 4095 rho=  341 distinct=  342 K=3 g=8 m=2 ell=21
+      SPEC: rounds=2 words/round=[342, 171]
+      g=2,T=4,m=64: rounds=7 words/round=[342, 336, 223, 106, 37, 17, 4] | g=4,T=3,m=n: rounds=4 words/round=[342, 341, 134, 22]
+  v49 F_h (BFS)                  R(sample n/2)        w= 4095 rho= 2047 distinct= 2048 K=3 g=8 m=2 ell=25
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[2048, 1024]
+      g=2,T=4,m=64: rounds=7 words/round=[2048, 2016, 1307, 502, 201, 67, 5] | g=4,T=3,m=n: rounds=6 words/round=[2048, 2047, 574, 128, 31, 1]
+  v49 F_h (BFS)                  R(A)                 w= 4095 rho= 4095 distinct= 4096 K=3 g=8 m=2 ell=26
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 1920, 897, 385, 129, 1] | g=4,T=3,m=n: rounds=6 words/round=[4096, 4095, 1024, 254, 64, 15]
+  v49 F_h (BFS)                  varying q(A)         w= 4095 rho= 4095 distinct= 4096 K=3 g=8 m=2 ell=26
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 1921, 898, 385, 129] | g=4,T=3,m=n: rounds=6 words/round=[4096, 4095, 1023, 255, 63, 14]
+  v49 F_h (BFS)                  random half of q(A)  w= 4095 rho= 1997 distinct= 1998 K=3 g=8 m=2 ell=24
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[1998, 999]
+      g=2,T=4,m=64: rounds=10 words/round=[1998, 1966, 1349, 902, 604, 403, 274, 190, 119, 45] | g=4,T=3,m=n: rounds=6 words/round=[1998, 1997, 1119, 677, 435, 111]
+  v50 D_h (preorder)             R(sample n/log n)    w= 4095 rho=  341 distinct=  342 K=3 g=8 m=2 ell=21
+      SPEC: rounds=2 words/round=[342, 171]
+      g=2,T=4,m=64: rounds=7 words/round=[342, 336, 321, 301, 274, 233, 171] | g=4,T=3,m=n: rounds=4 words/round=[342, 341, 326, 284]
+  v50 D_h (preorder)             R(sample n/2)        w= 4095 rho= 2047 distinct= 2048 K=3 g=8 m=2 ell=25
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[2048, 1024]
+      g=2,T=4,m=64: rounds=10 words/round=[2048, 2016, 1981, 1941, 1890, 1825, 1731, 1567, 1266, 824] | g=4,T=3,m=n: rounds=6 words/round=[2048, 2047, 2038, 1990, 1811, 760]
+  v50 D_h (preorder)             R(A)                 w= 4095 rho= 4095 distinct= 4096 K=3 g=8 m=2 ell=26
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=11 words/round=[4096, 4032, 3968, 3901, 3832, 3754, 3666, 3528, 3247, 2661, 1659] | g=4,T=3,m=n: rounds=6 words/round=[4096, 4095, 4090, 4059, 3929, 3192]
+  v50 D_h (preorder)             varying q(A)         w= 4095 rho= 4095 distinct= 4096 K=3 g=8 m=2 ell=26
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=11 words/round=[4096, 4032, 3967, 3902, 3834, 3758, 3663, 3540, 3285, 2728, 1731] | g=4,T=3,m=n: rounds=6 words/round=[4096, 4095, 4088, 4059, 3913, 3173]
+  v50 D_h (preorder)             random half of q(A)  w= 4095 rho= 2066 distinct= 2067 K=3 g=8 m=2 ell=25
+      SPEC: BB2(stand-in) | bypass: K=3 g=8 m=2 rounds=2 words/round=[2067, 1033]
+      g=2,T=4,m=64: rounds=10 words/round=[2067, 2034, 1996, 1944, 1877, 1783, 1646, 1456, 1182, 787] | g=4,T=3,m=n: rounds=6 words/round=[2067, 2066, 2051, 1982, 1786, 759]
+  v50 random_block w=h^2         R(sample n/log n)    w=  142 rho=  101 distinct= 3793 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[3793, 3251]
+      g=2,T=4,m=64: rounds=5 words/round=[3793, 3733, 3398, 2138, 311] | g=4,T=3,m=n: rounds=3 words/round=[3793, 3792, 2479]
+  v50 random_block w=h^2         R(sample n/2)        w=  142 rho=  103 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3734, 2468, 261, 3] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 2814]
+  v50 random_block w=h^2         R(A)                 w=  142 rho=  103 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3732, 2465, 264, 3] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 2811]
+  v50 random_block w=h^2         varying q(A)         w=  142 rho=  127 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3866, 3054, 936, 45] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3196, 153]
+  v50 random_block w=h^2         random half of q(A)  w=  142 rho=   61 distinct= 3186 K=2 g=4 m=7 ell=25
+      SPEC: rounds=2 words/round=[3186, 618]
+      g=2,T=4,m=64: rounds=5 words/round=[3186, 3136, 2947, 2178, 735] | g=4,T=3,m=n: rounds=3 words/round=[3186, 3185, 2047]
+  v50 random_block w=h^1.5       R(sample n/log n)    w=   41 rho=   33 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3855, 2943] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 770]
+  v50 random_block w=h^1.5       R(sample n/2)        w=   41 rho=   33 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3858, 3005] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 719]
+  v50 random_block w=h^1.5       R(A)                 w=   41 rho=   33 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3892, 3151] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 741]
+  v50 random_block w=h^1.5       varying q(A)         w=   41 rho=   33 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3841, 2905] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 699]
+  v50 random_block w=h^1.5       random half of q(A)  w=   41 rho=   16 distinct= 1950 K=1 g=2 m=44 ell=34
+      SPEC: rounds=1 words/round=[1950]
+      g=2,T=4,m=64: rounds=3 words/round=[1950, 1919, 1795] | g=4,T=3,m=n: rounds=2 words/round=[1950, 1949]
+  v50 regions sqrt               R(sample n/log n)    w=  256 rho=  140 distinct= 2324 K=2 g=4 m=6 ell=27
+      SPEC: rounds=2 words/round=[2324, 1936]
+      g=2,T=4,m=64: rounds=6 words/round=[2324, 2287, 1847, 1026, 409, 131] | g=4,T=3,m=n: rounds=4 words/round=[2324, 2323, 1327, 261]
+  v50 regions sqrt               R(sample n/2)        w=  256 rho=  223 distinct= 4096 K=3 g=8 m=2 ell=21
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 3139, 1752, 669, 206, 27] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2292, 576]
+  v50 regions sqrt               R(A)                 w=  256 rho=  223 distinct= 4096 K=3 g=8 m=2 ell=21
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 3147, 1741, 664, 212, 21] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2291, 562]
+  v50 regions sqrt               varying q(A)         w=  256 rho=  223 distinct= 4096 K=3 g=8 m=2 ell=21
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 3150, 1743, 663, 203, 20] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2285, 561]
+  v50 regions sqrt               random half of q(A)  w=  256 rho=  106 distinct= 1126 K=2 g=4 m=5 ell=25
+      SPEC: rounds=2 words/round=[1126, 900]
+      g=2,T=4,m=64: rounds=6 words/round=[1126, 1108, 872, 436, 134, 4] | g=4,T=3,m=n: rounds=3 words/round=[1126, 1125, 584]
+  v50 regions cuberoot           R(sample n/log n)    w=  256 rho=  100 distinct= 2952 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[2952, 2530]
+      g=2,T=4,m=64: rounds=6 words/round=[2952, 2905, 2489, 1556, 698, 62] | g=4,T=3,m=n: rounds=3 words/round=[2952, 2951, 1944]
+  v50 regions cuberoot           R(sample n/2)        w=  256 rho=  124 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3384, 2163, 912, 249] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2609, 381]
+  v50 regions cuberoot           R(A)                 w=  256 rho=  124 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3383, 2169, 919, 262] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2611, 371]
+  v50 regions cuberoot           varying q(A)         w=  256 rho=  124 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3397, 2187, 937, 236] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2606, 380]
+  v50 regions cuberoot           random half of q(A)  w=  256 rho=   69 distinct= 1084 K=2 g=4 m=5 ell=25
+      SPEC: rounds=2 words/round=[1084, 867]
+      g=2,T=4,m=64: rounds=5 words/round=[1084, 1067, 925, 557, 204] | g=4,T=3,m=n: rounds=3 words/round=[1084, 1083, 697]
+  v51 block_ordered beta=h       R(sample n/log n)    w=  144 rho=  104 distinct= 3412 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[3412, 2924]
+      g=2,T=4,m=64: rounds=6 words/round=[3412, 3358, 3097, 2083, 533, 3] | g=4,T=3,m=n: rounds=3 words/round=[3412, 3411, 2469]
+  v51 block_ordered beta=h       R(sample n/2)        w=  144 rho=  109 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3757, 2565, 416, 9] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2849, 26]
+  v51 block_ordered beta=h       R(A)                 w=  144 rho=  109 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3773, 2596, 474, 11] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 2857, 27]
+  v51 block_ordered beta=h       varying q(A)         w=  144 rho=  127 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3872, 3041, 902, 74] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3240, 166]
+  v51 block_ordered beta=h       random half of q(A)  w=  144 rho=   53 distinct= 2393 K=2 g=4 m=6 ell=25
+      SPEC: rounds=1 words/round=[2393]
+      g=2,T=4,m=64: rounds=5 words/round=[2393, 2355, 2222, 1782, 521] | g=4,T=3,m=n: rounds=3 words/round=[2393, 2392, 1800]
+  v51 noisy_descent s=4          R(sample n/log n)    w=   96 rho=   56 distinct= 3855 K=2 g=4 m=7 ell=25
+      SPEC: rounds=1 words/round=[3855]
+      g=2,T=4,m=64: rounds=5 words/round=[3855, 3794, 3337, 2473, 769] | g=4,T=3,m=n: rounds=3 words/round=[3855, 3854, 2864]
+  v51 noisy_descent s=4          R(sample n/2)        w=   96 rho=   64 distinct= 4091 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[4091, 3506]
+      g=2,T=4,m=64: rounds=5 words/round=[4091, 4027, 3457, 2622, 1360] | g=4,T=3,m=n: rounds=3 words/round=[4091, 4090, 2616]
+  v51 noisy_descent s=4          R(A)                 w=   96 rho=   67 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3435, 2636, 1437] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3088]
+  v51 noisy_descent s=4          varying q(A)         w=   96 rho=   96 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3436, 2989, 1989] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3382]
+  v51 noisy_descent s=4          random half of q(A)  w=   96 rho=   42 distinct= 4096 K=2 g=4 m=8 ell=25
+      SPEC: rounds=1 words/round=[4096]
+      g=2,T=4,m=64: rounds=4 words/round=[4096, 4032, 3393, 2879] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 2805]
+  v51 noisy_descent s=h/2        R(sample n/log n)    w=  144 rho=   72 distinct= 3961 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[3961, 3395]
+      g=2,T=4,m=64: rounds=5 words/round=[3961, 3899, 3389, 2285, 904] | g=4,T=3,m=n: rounds=3 words/round=[3961, 3960, 2757]
+  v51 noisy_descent s=h/2        R(sample n/2)        w=  144 rho=   85 distinct= 4089 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[4089, 3504]
+      g=2,T=4,m=64: rounds=5 words/round=[4089, 4025, 3254, 2297, 993] | g=4,T=3,m=n: rounds=3 words/round=[4089, 4088, 2920]
+  v51 noisy_descent s=h/2        R(A)                 w=  144 rho=   90 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3212, 2399, 1117] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 2955]
+  v51 noisy_descent s=h/2        varying q(A)         w=  144 rho=  140 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3502, 3154, 2107, 858] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3466, 957]
+  v51 noisy_descent s=h/2        random half of q(A)  w=  144 rho=   67 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3353, 3020, 2132] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3395]
+  v51 shifted_bands Q=2          R(sample n/log n)    w=   78 rho=   74 distinct= 3587 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[3587, 3074]
+      g=2,T=4,m=64: rounds=5 words/round=[3587, 3530, 3016, 2044, 1005] | g=4,T=3,m=n: rounds=3 words/round=[3587, 3586, 2571]
+  v51 shifted_bands Q=2          R(sample n/2)        w=   78 rho=   77 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3523, 2496, 1245] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3047]
+  v51 shifted_bands Q=2          R(A)                 w=   78 rho=   77 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3541, 2521, 1286] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3049]
+  v51 shifted_bands Q=2          varying q(A)         w=   78 rho=   77 distinct= 4096 K=2 g=4 m=8 ell=26
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=5 words/round=[4096, 4032, 3546, 2538, 1317] | g=4,T=3,m=n: rounds=3 words/round=[4096, 4095, 3056]
+  v51 shifted_bands Q=2          random half of q(A)  w=   78 rho=   43 distinct= 1467 K=2 g=4 m=6 ell=24
+      SPEC: rounds=1 words/round=[1467]
+      g=2,T=4,m=64: rounds=4 words/round=[1467, 1444, 1238, 844] | g=4,T=3,m=n: rounds=3 words/round=[1467, 1466, 719]
+  v51 shifted_bands Q=4          R(sample n/log n)    w=  296 rho=  167 distinct= 2167 K=2 g=4 m=6 ell=27
+      SPEC: rounds=2 words/round=[2167, 1805]
+      g=2,T=4,m=64: rounds=6 words/round=[2167, 2133, 1744, 1214, 670, 310] | g=4,T=3,m=n: rounds=4 words/round=[2167, 2166, 1541, 593]
+  v51 shifted_bands Q=4          R(sample n/2)        w=  296 rho=  276 distinct= 4089 K=3 g=8 m=2 ell=22
+      SPEC: rounds=2 words/round=[4089, 2044]
+      g=2,T=4,m=64: rounds=7 words/round=[4089, 4025, 3482, 2570, 1452, 698, 278] | g=4,T=3,m=n: rounds=4 words/round=[4089, 4088, 3195, 1732]
+  v51 shifted_bands Q=4          R(A)                 w=  296 rho=  279 distinct= 4096 K=3 g=8 m=2 ell=22
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 3526, 2625, 1509, 739, 295] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3195, 1717]
+  v51 shifted_bands Q=4          varying q(A)         w=  296 rho=  279 distinct= 4096 K=3 g=8 m=2 ell=22
+      SPEC: rounds=2 words/round=[4096, 2048]
+      g=2,T=4,m=64: rounds=7 words/round=[4096, 4032, 3532, 2627, 1499, 721, 292] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3202, 1730]
+  v51 shifted_bands Q=4          random half of q(A)  w=  296 rho=  130 distinct= 1546 K=2 g=4 m=6 ell=26
+      SPEC: rounds=2 words/round=[1546, 1288]
+      g=2,T=4,m=64: rounds=6 words/round=[1546, 1521, 1361, 1077, 730, 419] | g=4,T=3,m=n: rounds=4 words/round=[1546, 1545, 1252, 427]
+  v52 spread_blocks k0=4 W=h^2   R(sample n/log n)    w=  144 rho=  125 distinct= 3269 K=2 g=4 m=7 ell=26
+      SPEC: rounds=2 words/round=[3269, 2802]
+      g=2,T=4,m=64: rounds=6 words/round=[3269, 3217, 3027, 2705, 2305, 1708] | g=4,T=3,m=n: rounds=4 words/round=[3269, 3268, 2989, 1541]
+  v52 spread_blocks k0=4 W=h^2   R(sample n/2)        w=  144 rho=  144 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3854, 3556, 3167, 2609] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3838, 1889]
+  v52 spread_blocks k0=4 W=h^2   R(A)                 w=  144 rho=  144 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3864, 3581, 3186, 2619] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3859, 1896]
+  v52 spread_blocks k0=4 W=h^2   varying q(A)         w=  144 rho=  144 distinct= 4096 K=2 g=4 m=8 ell=27
+      SPEC: rounds=2 words/round=[4096, 3584]
+      g=2,T=4,m=64: rounds=6 words/round=[4096, 4032, 3862, 3587, 3184, 2639] | g=4,T=3,m=n: rounds=4 words/round=[4096, 4095, 3843, 1881]
+  v52 spread_blocks k0=4 W=h^2   random half of q(A)  w=  144 rho=   64 distinct=  802 K=2 g=4 m=5 ell=24
+      SPEC: rounds=2 words/round=[802, 641]
+      g=2,T=4,m=64: rounds=5 words/round=[802, 789, 719, 596, 393] | g=4,T=3,m=n: rounds=3 words/round=[802, 801, 641]
+exit 0

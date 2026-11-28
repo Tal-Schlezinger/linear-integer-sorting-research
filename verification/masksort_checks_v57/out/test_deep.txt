@@ -1,0 +1,273 @@
+1098 runs
+all 1098 outputs equal sorted(input); all assertions held; wall time 506s
+
+Part A: SPEC parameters at n = 65536 (every run)
+  [A: SPEC parameters] n= 65298 rho=   40 w=   61 uniform   low-bits+        T=19 g=4 m=15 ell=29 K=2 K_bound=1 rounds
+        rounds=1 words/round=[65298] instances/round=[4354] (>=2 words: [4354])
+        largest instance/round=[15] max positions/round=[40] types/round=[1]
+        sigbits=63 lookups/sig=21 radix passes=10 types=1+3 table entries=244 terminal words=60944 ties=155 failed groups=0/4354 peak live items=590 [3.7s]
+  [A: SPEC parameters] n=   249 rho=   40 w=   61 uniform   per-scale        T=11 g=4 m=3 ell=21 K=2 K_bound=1 rounds
+        rounds=1 words/round=[249] instances/round=[83] (>=2 words: [83])
+        largest instance/round=[3] max positions/round=[40] types/round=[1]
+        sigbits=63 lookups/sig=63 radix passes=22 types=1+4 table entries=210 terminal words=166 ties=0 failed groups=0/83 peak live items=38 [0.1s]
+  [A: SPEC parameters] n= 30708 rho=   40 w=   61 uniform   shared-prefix    T=18 g=4 m=13 ell=28 K=2 K_bound=1 rounds
+        rounds=1 words/round=[30708] instances/round=[2363] (>=2 words: [2363])
+        largest instance/round=[13] max positions/round=[40] types/round=[1]
+        sigbits=63 lookups/sig=21 radix passes=10 types=1+4 table entries=270 terminal words=28345 ties=324 failed groups=0/2363 peak live items=422 [1.8s]
+  [A: SPEC parameters] n= 65289 rho=   40 w=   61 bottom    low-bits+        T=19 g=4 m=15 ell=29 K=2 K_bound=1 rounds
+        rounds=1 words/round=[65289] instances/round=[4353] (>=2 words: [4353])
+        largest instance/round=[15] max positions/round=[40] types/round=[1]
+        sigbits=60 lookups/sig=20 radix passes=10 types=1+3 table entries=240 terminal words=60936 ties=119 failed groups=0/4353 peak live items=590 [3.4s]
+  [A: SPEC parameters] n=   249 rho=   40 w=   61 bottom    per-scale        T=11 g=4 m=3 ell=21 K=2 K_bound=1 rounds
+        rounds=1 words/round=[249] instances/round=[83] (>=2 words: [83])
+        largest instance/round=[3] max positions/round=[40] types/round=[1]
+        sigbits=52 lookups/sig=52 radix passes=19 types=1+4 table entries=189 terminal words=166 ties=0 failed groups=0/83 peak live items=38 [0.1s]
+  [A: SPEC parameters] n= 36519 rho=   40 w=   61 bottom    shared-prefix    T=19 g=4 m=13 ell=29 K=2 K_bound=1 rounds
+        rounds=1 words/round=[36519] instances/round=[2810] (>=2 words: [2810])
+        largest instance/round=[13] max positions/round=[40] types/round=[1]
+        sigbits=60 lookups/sig=20 radix passes=10 types=1+4 table entries=266 terminal words=33709 ties=218 failed groups=0/2810 peak live items=454 [1.9s]
+  [A: SPEC parameters] n= 65257 rho=   40 w=   61 clustered low-bits+        T=19 g=4 m=15 ell=29 K=2 K_bound=1 rounds
+        rounds=1 words/round=[65257] instances/round=[4351] (>=2 words: [4351])
+        largest instance/round=[15] max positions/round=[40] types/round=[1]
+        sigbits=60 lookups/sig=20 radix passes=10 types=1+3 table entries=236 terminal words=60906 ties=73 failed groups=0/4351 peak live items=578 [3.6s]
+  [A: SPEC parameters] n=   249 rho=   40 w=   61 clustered per-scale        T=11 g=4 m=3 ell=21 K=2 K_bound=1 rounds
+        rounds=1 words/round=[249] instances/round=[83] (>=2 words: [83])
+        largest instance/round=[3] max positions/round=[40] types/round=[1]
+        sigbits=55 lookups/sig=55 radix passes=20 types=1+4 table entries=194 terminal words=166 ties=0 failed groups=0/83 peak live items=39 [0.1s]
+  [A: SPEC parameters] n= 18614 rho=   40 w=   61 clustered shared-prefix    T=18 g=4 m=11 ell=28 K=2 K_bound=1 rounds
+        rounds=1 words/round=[18614] instances/round=[1693] (>=2 words: [1693])
+        largest instance/round=[11] max positions/round=[40] types/round=[1]
+        sigbits=60 lookups/sig=20 radix passes=10 types=1+4 table entries=262 terminal words=16921 ties=81 failed groups=0/1693 peak live items=332 [1.1s]
+  [A: SPEC parameters] n= 65283 rho=  150 w=  226 uniform   low-bits+        T=19 g=4 m=15 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[65283, 60930] instances/round=[4353, 4353] (>=2 words: [4353, 4353])
+        largest instance/round=[15, 14] max positions/round=[150, 37] types/round=[1, 1]
+        sigbits=124 lookups/sig=42 radix passes=19 types=2+3 table entries=545 terminal words=56577 ties=2380 failed groups=0/4353 peak live items=869 [6.5s]
+  [A: SPEC parameters] n= 64907 rho=  150 w=  226 uniform   per-scale        T=19 g=4 m=15 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[64907, 60579] instances/round=[4328, 4339] (>=2 words: [4328, 4333])
+        largest instance/round=[15, 14] max positions/round=[150, 39] types/round=[1, 4]
+        sigbits=124 lookups/sig=42 radix passes=19 types=5+16 table entries=1369 terminal words=56240 ties=1326 failed groups=0/4328 peak live items=824 [6.8s]
+  [A: SPEC parameters] n= 46053 rho=  150 w=  226 uniform   shared-prefix    T=19 g=4 m=14 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[46053, 42763] instances/round=[3290, 4809] (>=2 words: [3290, 3972])
+        largest instance/round=[14, 13] max positions/round=[150, 39] types/round=[1, 4]
+        sigbits=124 lookups/sig=42 radix passes=19 types=5+16 table entries=1367 terminal words=37954 ties=530 failed groups=0/3290 peak live items=719 [4.5s]
+  [A: SPEC parameters] n= 65264 rho=  150 w=  226 bottom    low-bits+        T=19 g=4 m=15 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[65264, 60913] instances/round=[4351, 4351] (>=2 words: [4351, 4351])
+        largest instance/round=[15, 14] max positions/round=[150, 37] types/round=[1, 1]
+        sigbits=124 lookups/sig=42 radix passes=19 types=2+4 table entries=531 terminal words=56562 ties=2150 failed groups=0/4351 peak live items=872 [5.9s]
+  [A: SPEC parameters] n= 64877 rho=  150 w=  226 bottom    per-scale        T=19 g=4 m=15 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[64877, 60551] instances/round=[4326, 4342] (>=2 words: [4326, 4332])
+        largest instance/round=[15, 14] max positions/round=[150, 39] types/round=[1, 4]
+        sigbits=124 lookups/sig=42 radix passes=19 types=5+16 table entries=1221 terminal words=56209 ties=131 failed groups=0/4326 peak live items=818 [5.8s]
+  [A: SPEC parameters] n= 50841 rho=  150 w=  226 bottom    shared-prefix    T=19 g=4 m=15 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[50841, 47451] instances/round=[3390, 4512] (>=2 words: [3390, 3884])
+        largest instance/round=[15, 14] max positions/round=[150, 39] types/round=[1, 4]
+        sigbits=124 lookups/sig=42 radix passes=19 types=5+16 table entries=1221 terminal words=42939 ties=599 failed groups=0/3390 peak live items=775 [4.8s]
+  [A: SPEC parameters] n= 65286 rho=  150 w=  226 clustered low-bits+        T=19 g=4 m=15 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[65286, 60933] instances/round=[4353, 4353] (>=2 words: [4353, 4353])
+        largest instance/round=[15, 14] max positions/round=[150, 37] types/round=[1, 1]
+        sigbits=124 lookups/sig=42 radix passes=19 types=2+3 table entries=534 terminal words=56580 ties=2750 failed groups=0/4353 peak live items=864 [6.2s]
+  [A: SPEC parameters] n= 64885 rho=  150 w=  226 clustered per-scale        T=19 g=4 m=15 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[64885, 60559] instances/round=[4326, 4339] (>=2 words: [4326, 4333])
+        largest instance/round=[15, 14] max positions/round=[150, 39] types/round=[1, 4]
+        sigbits=124 lookups/sig=42 radix passes=19 types=5+16 table entries=1339 terminal words=56220 ties=1447 failed groups=0/4326 peak live items=826 [6.4s]
+  [A: SPEC parameters] n= 42629 rho=  150 w=  226 clustered shared-prefix    T=19 g=4 m=14 ell=31 K=2 K_bound=2 rounds
+        rounds=2 words/round=[42629, 39584] instances/round=[3045, 4381] (>=2 words: [3045, 3468])
+        largest instance/round=[14, 13] max positions/round=[150, 39] types/round=[1, 4]
+        sigbits=124 lookups/sig=42 radix passes=19 types=5+16 table entries=1363 terminal words=35203 ties=892 failed groups=0/3045 peak live items=676 [4.1s]
+  [A: SPEC parameters] n= 65282 rho=  256 w=  385 uniform   low-bits+        T=19 g=8 m=3 ell=24 K=3 K_bound=2 rounds
+        rounds=2 words/round=[65282, 43521] instances/round=[21761, 21761] (>=2 words: [21761, 21760])
+        largest instance/round=[3, 2] max positions/round=[256, 33] types/round=[1, 1]
+        sigbits=192 lookups/sig=64 radix passes=29 types=2+5 table entries=722 terminal words=21760 ties=0 failed groups=0/21761 peak live items=688 [8.8s]
+  [A: SPEC parameters] n= 65536 rho=  256 w=  385 uniform   per-scale        T=20 g=4 m=16 ell=32 K=2 K_bound=2 rounds
+        rounds=2 words/round=[65536, 61440] instances/round=[4096, 4103] (>=2 words: [4096, 4100])
+        largest instance/round=[16, 15] max positions/round=[256, 65] types/round=[1, 4]
+        sigbits=128 lookups/sig=32 radix passes=17 types=5+16 table entries=3088 terminal words=57337 ties=348 failed groups=0/4096 peak live items=778 [6.8s]
+  [A: SPEC parameters] n= 53789 rho=  256 w=  385 uniform   shared-prefix    T=19 g=8 m=3 ell=24 K=3 K_bound=2 rounds
+        rounds=2 words/round=[53789, 35859] instances/round=[17930, 19290] (>=2 words: [17930, 16569])
+        largest instance/round=[3, 2] max positions/round=[256, 33] types/round=[1, 8]
+        sigbits=192 lookups/sig=64 radix passes=29 types=9+57 table entries=2372 terminal words=16569 ties=0 failed groups=0/17930 peak live items=624 [7.2s]
+  [A: SPEC parameters] n= 65298 rho=  256 w=  385 bottom    low-bits+        T=19 g=8 m=3 ell=24 K=3 K_bound=2 rounds
+        rounds=2 words/round=[65298, 43532] instances/round=[21766, 21766] (>=2 words: [21766, 21766])
+        largest instance/round=[3, 2] max positions/round=[256, 33] types/round=[1, 1]
+        sigbits=192 lookups/sig=64 radix passes=29 types=2+5 table entries=672 terminal words=21766 ties=0 failed groups=0/21766 peak live items=688 [7.8s]
+  [A: SPEC parameters] n= 65535 rho=  256 w=  385 bottom    per-scale        T=19 g=8 m=3 ell=24 K=3 K_bound=2 rounds
+        rounds=2 words/round=[65535, 43690] instances/round=[21845, 21852] (>=2 words: [21845, 21838])
+        largest instance/round=[3, 2] max positions/round=[256, 33] types/round=[1, 8]
+        sigbits=192 lookups/sig=64 radix passes=29 types=9+45 table entries=1942 terminal words=21838 ties=0 failed groups=0/21845 peak live items=688 [8.0s]
+  [A: SPEC parameters] n= 54598 rho=  256 w=  385 bottom    shared-prefix    T=19 g=8 m=3 ell=24 K=3 K_bound=2 rounds
+        rounds=2 words/round=[54598, 36398] instances/round=[18200, 19242] (>=2 words: [18199, 17156])
+        largest instance/round=[3, 2] max positions/round=[256, 33] types/round=[1, 8]
+        sigbits=192 lookups/sig=64 radix passes=29 types=9+57 table entries=2084 terminal words=17156 ties=0 failed groups=0/18200 peak live items=624 [6.6s]
+  [A: SPEC parameters] n= 65264 rho=  256 w=  385 clustered low-bits+        T=19 g=8 m=3 ell=24 K=3 K_bound=2 rounds
+        rounds=2 words/round=[65264, 43509] instances/round=[21755, 21755] (>=2 words: [21755, 21754])
+        largest instance/round=[3, 2] max positions/round=[256, 33] types/round=[1, 1]
+        sigbits=192 lookups/sig=64 radix passes=29 types=2+5 table entries=674 terminal words=21754 ties=0 failed groups=0/21755 peak live items=688 [8.1s]
+  [A: SPEC parameters] n= 65536 rho=  256 w=  385 clustered per-scale        T=20 g=4 m=16 ell=32 K=2 K_bound=2 rounds
+        rounds=2 words/round=[65536, 61440] instances/round=[4096, 4102] (>=2 words: [4096, 4100])
+        largest instance/round=[16, 15] max positions/round=[256, 65] types/round=[1, 4]
+        sigbits=128 lookups/sig=32 radix passes=17 types=5+16 table entries=2894 terminal words=57338 ties=502 failed groups=0/4096 peak live items=779 [6.7s]
+  [A: SPEC parameters] n= 50903 rho=  256 w=  385 clustered shared-prefix    T=19 g=8 m=3 ell=24 K=3 K_bound=2 rounds
+        rounds=2 words/round=[50903, 33935] instances/round=[16968, 17926] (>=2 words: [16968, 16009])
+        largest instance/round=[3, 2] max positions/round=[256, 33] types/round=[1, 8]
+        sigbits=192 lookups/sig=64 radix passes=29 types=9+57 table entries=2302 terminal words=16009 ties=0 failed groups=0/16968 peak live items=608 [6.5s]
+  [A: SPEC parameters] n= 65266 rho= 2000 w= 3001 uniform   low-bits+        T=19 g=8 m=3 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65266, 43510, 21755] instances/round=[21756, 21755, 21755] (>=2 words: [21755, 21755, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[2000, 251, 28] types/round=[1, 1, 1]
+        sigbits=208 lookups/sig=70 radix passes=31 types=3+0 table entries=1220 terminal words=0 ties=0 failed groups=0/21756 peak live items=688 [35.7s]
+  [A: SPEC parameters] n= 65536 rho= 2000 w= 3001 uniform   per-scale        T=20 g=8 m=4 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32759] instances/round=[16384, 16393, 16384] (>=2 words: [16384, 16384, 16375])
+        largest instance/round=[4, 3, 2] max positions/round=[2000, 251, 32] types/round=[1, 8, 8]
+        sigbits=208 lookups/sig=52 radix passes=27 types=17+50 table entries=9924 terminal words=16375 ties=0 failed groups=0/16384 peak live items=832 [39.1s]
+  [A: SPEC parameters] n= 61476 rho= 2000 w= 3001 uniform   shared-prefix    T=19 g=8 m=3 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[61476, 40984, 20316] instances/round=[20492, 20668, 20316] (>=2 words: [20492, 20316, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[2000, 251, 33] types/round=[1, 8, 64]
+        sigbits=208 lookups/sig=70 radix passes=31 types=73+0 table entries=13272 terminal words=0 ties=0 failed groups=0/20492 peak live items=664 [35.0s]
+  [A: SPEC parameters] n= 65273 rho= 2000 w= 3001 bottom    low-bits+        T=19 g=8 m=3 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65273, 43515, 21757] instances/round=[21758, 21758, 21757] (>=2 words: [21758, 21757, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[2000, 251, 28] types/round=[1, 1, 1]
+        sigbits=208 lookups/sig=70 radix passes=31 types=3+0 table entries=1182 terminal words=0 ties=0 failed groups=0/21758 peak live items=688 [28.7s]
+  [A: SPEC parameters] n= 65536 rho= 2000 w= 3001 bottom    per-scale        T=20 g=8 m=4 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32756] instances/round=[16384, 16396, 16384] (>=2 words: [16384, 16384, 16372])
+        largest instance/round=[4, 3, 2] max positions/round=[2000, 251, 32] types/round=[1, 8, 8]
+        sigbits=208 lookups/sig=52 radix passes=27 types=17+57 table entries=9604 terminal words=16372 ties=0 failed groups=0/16384 peak live items=832 [33.8s]
+  [A: SPEC parameters] n= 61849 rho= 2000 w= 3001 bottom    shared-prefix    T=19 g=8 m=3 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[61849, 41232, 20469] instances/round=[20617, 20763, 20469] (>=2 words: [20616, 20469, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[2000, 251, 33] types/round=[1, 8, 64]
+        sigbits=208 lookups/sig=70 radix passes=31 types=73+0 table entries=10670 terminal words=0 ties=0 failed groups=0/20617 peak live items=664 [28.2s]
+  [A: SPEC parameters] n= 65279 rho= 2000 w= 3001 clustered low-bits+        T=19 g=8 m=3 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65279, 43519, 21759] instances/round=[21760, 21760, 21759] (>=2 words: [21760, 21759, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[2000, 251, 28] types/round=[1, 1, 1]
+        sigbits=208 lookups/sig=70 radix passes=31 types=3+0 table entries=1238 terminal words=0 ties=0 failed groups=0/21760 peak live items=688 [36.9s]
+  [A: SPEC parameters] n= 65536 rho= 2000 w= 3001 clustered per-scale        T=20 g=8 m=4 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32756] instances/round=[16384, 16396, 16383] (>=2 words: [16384, 16383, 16373])
+        largest instance/round=[4, 3, 2] max positions/round=[2000, 251, 32] types/round=[1, 8, 8]
+        sigbits=208 lookups/sig=52 radix passes=27 types=17+54 table entries=9648 terminal words=16373 ties=0 failed groups=0/16384 peak live items=832 [39.3s]
+  [A: SPEC parameters] n= 56524 rho= 2000 w= 3001 clustered shared-prefix    T=19 g=8 m=3 ell=26 K=3 K_bound=3 rounds
+        rounds=3 words/round=[56524, 37682, 18708] instances/round=[18842, 18974, 18708] (>=2 words: [18841, 18708, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[2000, 251, 33] types/round=[1, 8, 64]
+        sigbits=208 lookups/sig=70 radix passes=31 types=73+0 table entries=12302 terminal words=0 ties=0 failed groups=0/18842 peak live items=640 [32.5s]
+  [A: SPEC parameters] n= 65291 rho= 3500 w= 5251 uniform   low-bits+        T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65291, 43527, 21763] instances/round=[21764, 21764, 21763] (>=2 words: [21764, 21763, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[3500, 435, 51] types/round=[1, 1, 1]
+        sigbits=216 lookups/sig=72 radix passes=32 types=3+0 table entries=1340 terminal words=0 ties=0 failed groups=0/21764 peak live items=688 [73.2s]
+  [A: SPEC parameters] n= 65536 rho= 3500 w= 5251 uniform   per-scale        T=20 g=8 m=4 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32712] instances/round=[16384, 16440, 16370] (>=2 words: [16384, 16370, 16342])
+        largest instance/round=[4, 3, 2] max positions/round=[3500, 439, 55] types/round=[1, 8, 8]
+        sigbits=216 lookups/sig=54 radix passes=28 types=17+30 table entries=11246 terminal words=16342 ties=0 failed groups=0/16384 peak live items=832 [80.6s]
+  [A: SPEC parameters] n= 61771 rho= 3500 w= 5251 uniform   shared-prefix    T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[61771, 41180, 20494] instances/round=[20591, 20686, 20494] (>=2 words: [20590, 20494, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[3500, 439, 56] types/round=[1, 8, 64]
+        sigbits=216 lookups/sig=72 radix passes=32 types=73+0 table entries=19475 terminal words=0 ties=0 failed groups=0/20591 peak live items=664 [69.8s]
+  [A: SPEC parameters] n= 65299 rho= 3500 w= 5251 bottom    low-bits+        T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65299, 43532, 21766] instances/round=[21767, 21766, 21766] (>=2 words: [21766, 21766, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[3500, 435, 51] types/round=[1, 1, 1]
+        sigbits=216 lookups/sig=72 radix passes=32 types=3+0 table entries=1282 terminal words=0 ties=0 failed groups=0/21767 peak live items=688 [56.2s]
+  [A: SPEC parameters] n= 65536 rho= 3500 w= 5251 bottom    per-scale        T=20 g=8 m=4 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32737] instances/round=[16384, 16415, 16378] (>=2 words: [16384, 16378, 16359])
+        largest instance/round=[4, 3, 2] max positions/round=[3500, 439, 55] types/round=[1, 8, 8]
+        sigbits=216 lookups/sig=54 radix passes=28 types=17+32 table entries=10584 terminal words=16359 ties=0 failed groups=0/16384 peak live items=832 [66.6s]
+  [A: SPEC parameters] n= 62697 rho= 3500 w= 5251 bottom    shared-prefix    T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[62697, 41798, 20818] instances/round=[20899, 20980, 20818] (>=2 words: [20899, 20818, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[3500, 439, 56] types/round=[1, 8, 64]
+        sigbits=216 lookups/sig=72 radix passes=32 types=73+0 table entries=14880 terminal words=0 ties=0 failed groups=0/20899 peak live items=672 [56.3s]
+  [A: SPEC parameters] n= 65284 rho= 3500 w= 5251 clustered low-bits+        T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65284, 43522, 21761] instances/round=[21762, 21761, 21761] (>=2 words: [21761, 21761, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[3500, 435, 51] types/round=[1, 1, 1]
+        sigbits=216 lookups/sig=72 radix passes=32 types=3+0 table entries=1369 terminal words=0 ties=0 failed groups=0/21762 peak live items=688 [73.6s]
+  [A: SPEC parameters] n= 65536 rho= 3500 w= 5251 clustered per-scale        T=20 g=8 m=4 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32732] instances/round=[16384, 16420, 16379] (>=2 words: [16384, 16379, 16353])
+        largest instance/round=[4, 3, 2] max positions/round=[3500, 439, 55] types/round=[1, 8, 8]
+        sigbits=216 lookups/sig=54 radix passes=28 types=17+34 table entries=11354 terminal words=16353 ties=0 failed groups=0/16384 peak live items=832 [80.7s]
+  [A: SPEC parameters] n= 61905 rho= 3500 w= 5251 clustered shared-prefix    T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[61905, 41270, 20523] instances/round=[20635, 20747, 20523] (>=2 words: [20635, 20523, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[3500, 439, 56] types/round=[1, 8, 64]
+        sigbits=216 lookups/sig=72 radix passes=32 types=73+0 table entries=17740 terminal words=0 ties=0 failed groups=0/20635 peak live items=664 [70.7s]
+  [A: SPEC parameters] n= 65269 rho= 4000 w= 6001 uniform   low-bits+        T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65269, 43512, 21756] instances/round=[21757, 21756, 21756] (>=2 words: [21756, 21756, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[4000, 501, 61] types/round=[1, 1, 1]
+        sigbits=216 lookups/sig=72 radix passes=32 types=3+0 table entries=1409 terminal words=0 ties=0 failed groups=0/21757 peak live items=688 [88.6s]
+  [A: SPEC parameters] n= 65536 rho= 4000 w= 6001 uniform   per-scale        T=20 g=8 m=4 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32757] instances/round=[16384, 16395, 16383] (>=2 words: [16384, 16383, 16374])
+        largest instance/round=[4, 3, 2] max positions/round=[4000, 501, 63] types/round=[1, 8, 8]
+        sigbits=216 lookups/sig=54 radix passes=28 types=17+28 table entries=11634 terminal words=16374 ties=0 failed groups=0/16384 peak live items=832 [99.8s]
+  [A: SPEC parameters] n= 61811 rho= 4000 w= 6001 uniform   shared-prefix    T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[61811, 41207, 20508] instances/round=[20604, 20699, 20508] (>=2 words: [20604, 20508, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[4000, 501, 64] types/round=[1, 8, 64]
+        sigbits=216 lookups/sig=72 radix passes=32 types=73+0 table entries=21472 terminal words=0 ties=0 failed groups=0/20604 peak live items=664 [85.3s]
+  [A: SPEC parameters] n= 65300 rho= 4000 w= 6001 bottom    low-bits+        T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65300, 43533, 21766] instances/round=[21767, 21767, 21766] (>=2 words: [21767, 21766, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[4000, 501, 61] types/round=[1, 1, 1]
+        sigbits=216 lookups/sig=72 radix passes=32 types=3+0 table entries=1308 terminal words=0 ties=0 failed groups=0/21767 peak live items=688 [68.1s]
+  [A: SPEC parameters] n= 65536 rho= 4000 w= 6001 bottom    per-scale        T=20 g=8 m=4 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32758] instances/round=[16384, 16394, 16382] (>=2 words: [16384, 16382, 16376])
+        largest instance/round=[4, 3, 2] max positions/round=[4000, 501, 63] types/round=[1, 8, 8]
+        sigbits=216 lookups/sig=54 radix passes=28 types=17+31 table entries=10914 terminal words=16376 ties=0 failed groups=0/16384 peak live items=832 [81.8s]
+  [A: SPEC parameters] n= 63020 rho= 4000 w= 6001 bottom    shared-prefix    T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[63020, 42013, 20935] instances/round=[21007, 21078, 20935] (>=2 words: [21007, 20935, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[4000, 501, 64] types/round=[1, 8, 64]
+        sigbits=216 lookups/sig=72 radix passes=32 types=73+0 table entries=16150 terminal words=0 ties=0 failed groups=0/21007 peak live items=672 [70.2s]
+  [A: SPEC parameters] n= 65287 rho= 4000 w= 6001 clustered low-bits+        T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65287, 43524, 21762] instances/round=[21763, 21762, 21762] (>=2 words: [21762, 21762, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[4000, 501, 61] types/round=[1, 1, 1]
+        sigbits=216 lookups/sig=72 radix passes=32 types=3+0 table entries=1372 terminal words=0 ties=0 failed groups=0/21763 peak live items=688 [90.1s]
+  [A: SPEC parameters] n= 65536 rho= 4000 w= 6001 clustered per-scale        T=20 g=8 m=4 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[65536, 49152, 32754] instances/round=[16384, 16398, 16381] (>=2 words: [16384, 16381, 16373])
+        largest instance/round=[4, 3, 2] max positions/round=[4000, 501, 63] types/round=[1, 8, 8]
+        sigbits=216 lookups/sig=54 radix passes=28 types=17+30 table entries=11754 terminal words=16373 ties=0 failed groups=0/16384 peak live items=832 [100.6s]
+  [A: SPEC parameters] n= 62579 rho= 4000 w= 6001 clustered shared-prefix    T=19 g=8 m=3 ell=27 K=3 K_bound=3 rounds
+        rounds=3 words/round=[62579, 41719, 20786] instances/round=[20860, 20933, 20786] (>=2 words: [20860, 20786, 0])
+        largest instance/round=[3, 2, 1] max positions/round=[4000, 501, 64] types/round=[1, 8, 64]
+        sigbits=216 lookups/sig=72 radix passes=32 types=73+0 table entries=19606 terminal words=0 ties=0 failed groups=0/20860 peak live items=672 [87.6s]
+
+Part B: overrides (all with step 2 bypassed, bb2='bypass') -- summary per setting
+  B1: g=2 T=3 m=n(one group) ell=wide
+      runs=144 (+0 not entering the rounds: {}) rounds histogram={5: 36, 7: 6, 8: 30, 9: 36, 11: 36} max rounds=11 max words in round>=2 / n=1.00 largest instance in a round>=3: 4094 sigbits<= 4503 types<= 2391 failed groups=0/144 ties=3352
+  B2: g=2 T=4 m=64 ell=spec formula for m=64
+      runs=144 (+0 not entering the rounds: {}) rounds histogram={5: 36, 7: 40, 8: 8, 9: 30, 10: 30} max rounds=10 max words in round>=2 / n=0.98 largest instance in a round>=3: 62 sigbits<= 86 types<= 1430 failed groups=0/4666 ties=4003
+  B3: g=4 T=4 m=256 ell=spec formula for m=256
+      runs=144 (+0 not entering the rounds: {}) rounds histogram={3: 36, 4: 36, 5: 43, 6: 29} max rounds=6 max words in round>=2 / n=1.00 largest instance in a round>=3: 254 sigbits<= 204 types<= 1613 failed groups=0/1188 ties=4685
+  B4: g=3 T=2 m=n ell=wide
+      runs=144 (+0 not entering the rounds: {}) rounds histogram={4: 6, 5: 31, 6: 35, 7: 36, 8: 36} max rounds=8 max words in round>=2 / n=1.00 largest instance in a round>=3: 4094 sigbits<= 4503 types<= 2517 failed groups=0/144 ties=577
+  B5: g=8 T=6 m=1024 ell=spec formula for m=1024
+      runs=144 (+0 not entering the rounds: {}) rounds histogram={2: 72, 3: 36, 4: 36} max rounds=4 max words in round>=2 / n=1.00 largest instance in a round>=3: 1022 sigbits<= 472 types<= 1885 failed groups=0/314 ties=5223
+  B6: g=2 T=3 m=16 ell=spec formula, uneven oracle
+      runs=144 (+0 not entering the rounds: {}) rounds histogram={4: 3, 5: 47, 6: 4, 8: 30, 9: 30, 10: 2, 11: 28} max rounds=11 max words in round>=2 / n=0.94 largest instance in a round>=3: 14 sigbits<= 70 types<= 1122 failed groups=0/37030 ties=605
+  B7: g=16 T=5 m=n ell=wide
+      runs=144 (+0 not entering the rounds: {}) rounds histogram={1: 36, 2: 72, 3: 36} max rounds=3 max words in round>=2 / n=1.00 largest instance in a round>=3: 2447 sigbits<= 4503 types<= 2276 failed groups=0/144 ties=6078
+  B8: g=2 T=1 m=n ell=wide (no position progress below 3: rounds end by word count)
+      runs=36 (+0 not entering the rounds: {}) rounds histogram={6: 3, 7: 5, 8: 5, 9: 7, 10: 10, 11: 3, 12: 3} max rounds=12 max words in round>=2 / n=1.00 largest instance in a round>=3: 1022 sigbits<= 453 types<= 413 failed groups=0/36 ties=0
+
+Part B: the run with the most rounds of every setting
+  [B1: g=2 T=3 m=n(one group) ell=wide] n=  4074 rho= 3000 w= 4501 uniform   low-bits+        T=3 g=2 m=4300 ell=4503 K=3 K_bound=12 rounds
+        rounds=11 words/round=[4074, 4073, 4072, 4071, 4070, 4069, 4068, 4067, 4066, 3932, 3178] instances/round=[1, 1, 1, 1, 1, 1, 1, 1, 134, 754, 1119] (>=2 words: [1, 1, 1, 1, 1, 1, 1, 1, 134, 236, 753])
+        largest instance/round=[4074, 4073, 4072, 4071, 4070, 4069, 4068, 4067, 132, 65, 11] max positions/round=[3000, 1501, 751, 376, 189, 95, 48, 25, 13, 7, 4] types/round=[1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 7]
+        sigbits=4503 lookups/sig=2252 radix passes=901 types=21+10 table entries=18355 terminal words=2059 ties=116 failed groups=0/1 peak live items=49173 [31.8s]
+  [B2: g=2 T=4 m=64 ell=spec formula for m=64] n=  4084 rho= 3000 w= 4501 uniform   low-bits+        T=4 g=2 m=64 ell=43 K=3 K_bound=11 rounds
+        rounds=10 words/round=[4084, 4020, 3956, 3892, 3828, 3764, 3700, 3636, 3572, 3385] instances/round=[64, 64, 64, 64, 64, 64, 64, 64, 187, 863] (>=2 words: [64, 64, 64, 64, 64, 64, 64, 64, 129, 301])
+        largest instance/round=[64, 63, 62, 61, 60, 59, 58, 57, 56, 43] max positions/round=[3000, 1501, 751, 376, 189, 95, 48, 25, 13, 7] types/round=[1, 1, 1, 1, 1, 1, 1, 1, 2, 3]
+        sigbits=86 lookups/sig=43 radix passes=18 types=13+4 table entries=1384 terminal words=2522 ties=143 failed groups=0/64 peak live items=675 [6.9s]
+  [B3: g=4 T=4 m=256 ell=spec formula for m=256] n=  4080 rho= 3000 w= 4501 clustered low-bits+        T=4 g=4 m=256 ell=51 K=3 K_bound=6 rounds
+        rounds=6 words/round=[4080, 4064, 4048, 4032, 4016, 3252] instances/round=[16, 16, 16, 16, 114, 1243] (>=2 words: [16, 16, 16, 16, 114, 679])
+        largest instance/round=[256, 255, 254, 253, 63, 10] max positions/round=[3000, 751, 188, 48, 13, 5] types/round=[1, 1, 1, 1, 2, 4]
+        sigbits=204 lookups/sig=102 radix passes=41 types=10+11 table entries=1515 terminal words=2659 ties=33 failed groups=0/16 peak live items=1852 [6.4s]
+  [B4: g=3 T=2 m=n ell=wide] n=  4076 rho= 3000 w= 4501 bottom    low-bits+        T=2 g=3 m=4300 ell=4503 K=3 K_bound=8 rounds
+        rounds=8 words/round=[4076, 4075, 4074, 4073, 4072, 4071, 3973, 1489] instances/round=[1, 1, 1, 1, 1, 98, 1358, 993] (>=2 words: [1, 1, 1, 1, 1, 98, 820, 321])
+        largest instance/round=[4076, 4075, 4074, 4073, 4072, 96, 15, 3] max positions/round=[3000, 1001, 334, 111, 38, 14, 6, 3] types/round=[1, 1, 1, 1, 1, 2, 6, 6]
+        sigbits=4503 lookups/sig=2252 radix passes=901 types=19+16 table entries=12227 terminal words=1622 ties=0 failed groups=0/1 peak live items=35600 [20.3s]
+  [B5: g=8 T=6 m=1024 ell=spec formula for m=1024] n=  4096 rho= 3000 w= 4501 uniform   uniform-on-M     T=6 g=8 m=1024 ell=59 K=3 K_bound=4 rounds
+        rounds=4 words/round=[4096, 4092, 4088, 4042] instances/round=[4, 4, 4, 1250] (>=2 words: [4, 4, 4, 573])
+        largest instance/round=[1024, 1023, 1022, 68] max positions/round=[3000, 375, 47, 7] types/round=[1, 1, 1, 3]
+        sigbits=472 lookups/sig=158 radix passes=79 types=6+14 table entries=2837 terminal words=2834 ties=92 failed groups=0/4 peak live items=5686 [7.9s]
+  [B6: g=2 T=3 m=16 ell=spec formula, uneven oracle] n=  4083 rho= 3000 w= 4501 bottom    low-bits+        T=3 g=2 m=16 ell=35 K=3 K_bound=12 rounds
+        rounds=11 words/round=[4083, 3595, 3244, 2965, 2692, 2427, 2165, 1908, 1656, 1344, 775] instances/round=[488, 351, 279, 273, 265, 262, 257, 252, 312, 569, 487] (>=2 words: [351, 279, 273, 265, 262, 257, 252, 244, 256, 270, 198])
+        largest instance/round=[16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 4] max positions/round=[3000, 1501, 751, 376, 189, 95, 48, 25, 13, 7, 4] types/round=[1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 4]
+        sigbits=70 lookups/sig=35 radix passes=15 types=16+6 table entries=1139 terminal words=288 ties=4 failed groups=0/488 peak live items=643 [3.7s]
+  [B7: g=16 T=5 m=n ell=wide] n=  4096 rho= 3000 w= 4501 uniform   uniform-on-M     T=5 g=16 m=4300 ell=4503 K=3 K_bound=3 rounds
+        rounds=3 words/round=[4096, 4095, 4094] instances/round=[1, 1, 1105] (>=2 words: [1, 1, 397])
+        largest instance/round=[4096, 4095, 2447] max positions/round=[3000, 188, 13] types/round=[1, 1, 3]
+        sigbits=4503 lookups/sig=1501 radix passes=751 types=5+21 table entries=12934 terminal words=2989 ties=35 failed groups=0/1 peak live items=19221 [22.0s]
+  [B8: g=2 T=1 m=n ell=wide (no position progress below 3: rounds end by word count)] n=  1021 rho=  300 w=  451 uniform   low-bits+        T=1 g=2 m=1075 ell=453 K=3 K_bound=None rounds
+        rounds=12 words/round=[1021, 1020, 1019, 1018, 1017, 1016, 911, 679, 362, 97, 19, 1] instances/round=[1, 1, 1, 1, 1, 105, 232, 317, 265, 78, 18, 1] (>=2 words: [1, 1, 1, 1, 1, 104, 120, 159, 68, 18, 1, 0])
+        largest instance/round=[1021, 1020, 1019, 1018, 1017, 104, 38, 13, 5, 3, 2, 1] max positions/round=[300, 151, 76, 39, 20, 11, 6, 4, 3, 2, 2, 2] types/round=[1, 1, 1, 1, 1, 2, 4, 7, 9, 7, 5, 1]
+        sigbits=453 lookups/sig=227 radix passes=114 types=31+0 table entries=2254 terminal words=0 ties=0 failed groups=0/1 peak live items=9200 [0.6s]
+exit 0

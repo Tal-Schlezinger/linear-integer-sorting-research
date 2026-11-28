@@ -1,0 +1,40 @@
+part 1: 1980 runs
+part 1: all outputs equal sorted(input); all assertions held (29s)
+
+  SPEC parameters, only ell forced
+   ell   runs   groups  failed groups   fraction   mean union bound   failures: identical sig / class check   words mergesorted
+     1     90    46971          28226    0.60092            1.00000      15547 /    12679       136691
+     2     90    47271          19217    0.40653            1.00000      10062 /     9155       118548
+     3     90    47022          13360    0.28412            1.00000       6724 /     6636       102387
+     4     90    47045           8472    0.18008            1.00000       4261 /     4211        81789
+     6     90    47122           2693    0.05715            1.00000       1552 /     1141        47308
+     8     90    47040            778    0.01654            1.00000        537 /      241        23533
+    10     90    46885            161    0.00343            0.99917        110 /       51         4388
+    12     90    47127             78    0.00166            0.99458         67 /       11         3781
+    14     90    47035              7    0.00015            0.90945          3 /        4          111
+    16     90    46933             20    0.00043            0.27294         19 /        1         1074
+    20     90    47085              0    0.00000            0.02194          0 /        0            0
+
+  overrides m=64, g=4 (other parameters as in the SPEC), ell forced
+   ell   runs   groups  failed groups   fraction   mean union bound   failures: identical sig / class check   words mergesorted
+     1     90     2741           2740    0.99964            1.00000       2561 /      179       172915
+     2     90     2762           2758    0.99855            1.00000       1581 /     1177       174357
+     3     90     2770           2761    0.99675            1.00000       1296 /     1465       174812
+     4     90     2766           2704    0.97758            1.00000       1189 /     1515       171448
+     6     90     2757           2248    0.81538            1.00000       1090 /     1158       143027
+     8     90     2757           2012    0.72978            1.00000       1046 /      966       128288
+    10     90     2755           1410    0.51180            1.00000        620 /      790        90134
+    12     90     2737            609    0.22251            1.00000        217 /      392        38863
+    14     90     2756            164    0.05951            1.00000         29 /      135        10451
+    16     90     2761             32    0.01159            1.00000          5 /       27         2046
+    20     90     2748              3    0.00109            0.90366          1 /        2          192
+
+part 2: one fixed input (n=2048 shared-prefix words, rho=120, overrides m=32 g=4), 600 multipliers per ell (33s)
+   ell  groups  P[group fails] (empirical)   union bound 8 m^2 (rho+1) 2^-ell   multipliers with >=1 failure   max failed groups for one multiplier
+     6      47                    0.989645                           1.000000                            600           47
+     8      47                    0.785035                           1.000000                            600           46
+    10      47                    0.322553                           1.000000                            600           28
+    12      47                    0.087376                           1.000000                            589           21
+    14      47                    0.020319                           1.000000                            368            6
+    16      47                    0.005071                           1.000000                            131            2
+exit 0

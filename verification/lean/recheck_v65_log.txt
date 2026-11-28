@@ -1,0 +1,119 @@
+L1_htinternals_MVHOM.lean
+L2_wild_PIG.lean
+L3_gapunifiedmodel_INDKNOWPRE.lean
+L4_gaphtdeepsplitcheck_REAL.lean
+L5_gaphtdeepsplitcheck_DEEPREAL.lean
+L6_literature_L4P.lean
+===== Sortproofs/V65/L1_htinternals_MVHOM.lean
+no forbidden tokens
+exit=0
+  'V65MVHOM.card_successors' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.card_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_labels_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_labels_log_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_level_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_ranks_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_ranks_log_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_ranks_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_ranks_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.Step.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.pull_eq_of_not_touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.reach_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_ranks_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_labels_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.MV_ranks_round_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.sum_touchCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.HOM_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.HOM_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.card_balanced_subtype_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65MVHOM.HOM_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V65/L2_wild_PIG.lean
+no forbidden tokens
+exit=0
+  'V65.PIG.bal_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.hit_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.coll_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.coll_count_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.card_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.prob_hit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.prob_coll_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.prob_coll_le_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.coll_real_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.partner_fraction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.partner_fraction_le_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.partner_fraction_le_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.PIG.partner_fraction_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V65/L3_gapunifiedmodel_INDKNOWPRE.lean
+no forbidden tokens
+exit=0
+  'V65.INDKNOW.KNOW' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.KNOW_cond_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.KNOW_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.labelDriven_know' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.bucket_fold_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.PRE_violates_IND' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.PRE_fiber_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.PRE_cond_prob_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.PRE_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.additive_sum_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.Toy.toy_N8' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.Toy.toy_sums' depends on axioms: [propext, Quot.sound]
+  'V65.INDKNOW.Toy.toy_dist_exists' depends on axioms: [propext, Quot.sound]
+  'V65.INDKNOW.Toy.stage2_cost_const' depends on axioms: [propext, Quot.sound]
+  'V65.INDKNOW.Toy.I_ge_D1_add_D2' depends on axioms: [propext, Quot.sound]
+  'V65.INDKNOW.KNOW_placement_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.KNOW_class_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.PRE_first_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.INDKNOW.PRE_later_stage_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V65/L4_gaphtdeepsplitcheck_REAL.lean
+no forbidden tokens
+exit=0
+  'V65.REAL.lemma_REAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.final_part_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.between_medians' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.split_count_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.Run.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.Run.wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.corollary_PASS' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.REAL.pass_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V65/L5_gaphtdeepsplitcheck_DEEPREAL.lean
+no forbidden tokens
+exit=0
+  'V65.DEEPREAL.deep_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.deep_real_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.Traj.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.Traj.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.Chain.passed_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.Chain.theorem7_exactly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.Chain.theorem7_four_to_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.theorem7_sharp_350' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.theorem7_sharp_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.rsuh_L64' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.rsuh_L1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.median_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.median_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.DEEPREAL.chain_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V65/L6_literature_L4P.lean
+no forbidden tokens
+exit=0
+  'V65.L4P.proposition_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.proposition_P_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.K_eq_word_div_window' depends on axioms: [propext]
+  'V65.L4P.K_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.K_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.test_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.test_regime_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.floor_gt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.floor_gt_logb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.floor_gt_logb_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.test_regime_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.pant_williams_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.bbn_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.subgroup_gt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.linear_sort_cond_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.linear_sort_needs_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V65.L4P.kirkpatrick_reisch_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK_DONE

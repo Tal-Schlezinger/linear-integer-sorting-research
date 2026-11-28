@@ -1,0 +1,15 @@
+(1) Lemma 4.3 passes per sort: max over 2<=lam<=10^5 is 7 (claim <= 7); lam=2:5, lam=3:7, lam=4:5, lam=5:6
+(2) step B4 radix passes: max over 4<=lam<=10^5 is 7 (claim <= 9)
+(3) Lemma 3.2: 239985 values of n (all 16..200000; 20000 uniform in [16,2^60]; 20000 with a random bit length 5..60): all claims hold
+    largest sum/n per range: [16,200000]: 2.7649; uniform in [16,2^60]: 2.3778; random bit length 5..60: 2.8788
+    exact sum/n at n = 2^k: k=17: 2.7649; k=33: 2.8788; k=65: 2.9385; k=129: 2.9690; k=257: 2.9844; sum >= (3 - 4/k) n at n = 2^k, k = 2^j + 1, j = 2..8 (so the constant 3 is the supremum)
+(4) Lemma 6.1: max of T_extra log n / n over n >= 16 is 25.01 (claim <= 32); max of y^3 2^(-3y/4) = 9.568 (< 9.6)
+(5) Lemma 3.1: 378 grid points, all hold
+(6) Lemma K2 closed form: all 2<=lam<=64, 1<=rho<=5000 hold; max ratio 0.997
+(7) Lemma 5.4(c): 1106073 (lam, rho, i) cases, D_i + 1 <= max(1, 2i-2) holds
+(8a) t by binary search = floor(ell^(1-eps)) (exact powers; decimal cross-check), m = floor(q/4lam^2), L <= 4lam^2, mL <= q, s >= m: eps in [(1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (1, 10), (3, 10), (9, 10)], ell in [4,4000]
+(8b) thresholds (Lemma 8.5, n_eps = max(b^4, 2^(ell*+1)); revision 1 wrote max(16, b^4, 2^(ell*+1)), the same number): eps=1/20: ell* = 12; n_eps = b^4 = 160000 (= 2^17.29) (brute force over n agrees); eps=1/10: ell* = 14; n_eps = 2^15 (brute force over n agrees); eps=1/5: ell* = 24; n_eps = 2^25; eps=1/4: ell* = 33; n_eps = 2^34; eps=3/10: ell* = 47; n_eps = 2^48; eps=1/3: ell* = 58; n_eps = 2^59; eps=1/2: ell* = 440; n_eps = 2^441; eps=2/3: ell* = 39303; n_eps = 2^39304; eps=3/4: ell* = 5308415; n_eps = 2^5308416; eps=9/10: ell* = 5042166166892418433023; n_eps = 2^5042166166892418433024; eps=1/100: ell* = 11; n_eps = b^4 = 100000000 (= 2^26.58) (brute force over n agrees); eps=1/1000: ell* = 11; n_eps = b^4 = 1000000000000 (= 2^39.86) (brute force over n agrees); eps=101/1000: ell* = 14; n_eps = b^4 = 1000000000000 (= 2^39.86) (brute force over n agrees)
+(8c) Lemma 8.5(b),(c) (revision 2): floor(2^(ell-1)/(4(ell+1)^2)) <= 1 for 4 <= ell <= 11; for 3013 rational eps (the 13 above and random a/b with b <= 2000) t(ell) <= ell-1 (2 <= ell <= 11) and M(ell) <= 1 (4 <= ell <= 11), so ell* >= 11; for the 13 values above ell* >= 11 and n_eps = max(b^4, 2^(ell*+1)) >= 2^12; the threshold test of Lemma 8.5(c) (b and e_eps in bit cells with an end marker) agrees with the definition on 279401 values of n, reading at most msb(u)+2 cells per comparison
+(9) n=1024: n0=103, sum n_(i+1) = 2466 = 2.408 n
+time 27.0 s
+exit 0

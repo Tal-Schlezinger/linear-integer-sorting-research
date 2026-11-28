@@ -1,0 +1,79 @@
+BranchCount.lean
+Cell.lean
+Kraft.lean
+MaskedDict.lean
+Segmentation.lean
+TailValidity.lean
+===== Sortproofs/V63B/BranchCount.lean
+no forbidden tokens
+exit=0
+  'V63B.BranchCount.proj_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.card_le_two_pow_card_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.log_card_le_card_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.clog_card_le_card_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.logb_card_le_card_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.card_le_two_pow_of_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.card_le_two_pow_of_agree_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.card_le_two_pow_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.clog_card_le_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.logb_card_le_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.packing_le_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.packing_le_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.BranchCount.packing_lt_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V63B/Cell.lean
+no forbidden tokens
+exit=0
+  'V63B.Cells.Cell.mem_carrier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Cells.IsMuCellSet.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Cells.mem_cube_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Cells.mem_cube_of_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Cells.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Cells.coverage_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Cells.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Cells.card_C_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V63B/Kraft.lean
+no forbidden tokens
+exit=0
+  'V63B.Kraft.kraft' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Kraft.lemmaK' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Kraft.lemmaK_APplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Kraft.det_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Kraft.front_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Kraft.finished_has_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Kraft.finished_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V63B/MaskedDict.lean
+no forbidden tokens
+exit=0
+  'V63B.MaskedDict.md1' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.md1_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.md2_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.md2_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.md3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.no_mislabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.lemmaP_class_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.lemmaP_siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.card_nonmult4_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.fits_iff_msb' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.MaskedDict.masked_eq_base' depends on axioms: [propext, Quot.sound]
+===== Sortproofs/V63B/Segmentation.lean
+no forbidden tokens
+exit=0
+  'V63B.Segmentation.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Segmentation.segment_eq_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Segmentation.segment_eq_blocks_of_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Segmentation.segment_xor_eq_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Segmentation.segmentPK_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.Segmentation.segmentPK_eq_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Sortproofs/V63B/TailValidity.lean
+no forbidden tokens
+exit=0
+  'V63B.TailValidity.propV' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.first_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.T0_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.T0_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.parts_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.parts_total_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.base_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'V63B.TailValidity.window_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+RECHECK_DONE

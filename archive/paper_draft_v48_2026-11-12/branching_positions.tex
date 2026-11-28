@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\msb}{\operatorname{msb}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{R}
+
+\title{Sorting Integers by Their Branching Positions}
+\author{Tal Schlezinger}
+\date{Draft for expert review --- 12 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a set $A$ of $n$ distinct $w$-bit integers, let $\R(A)$ be the set of bit positions at which the binary (Patricia) trie of $A$ branches, that is, the positions $\msb(x\oplus y)$ for $x\neq y$ in $A$, and let $r(A)=|\R(A)|$.
+We give a Las Vegas algorithm for the word RAM that sorts every fixed input with $r(A)\le c\log n$ in expected $O(n)$ time and linear space, independently of the word size.
+More generally, it sorts in expected $O(n(1+r(A)/\log n))$ time whenever $r(A)\le\sqrt n/\log\log n$.
+When it gives up, it has certified that $r(A)>c\log n$.
+The parameter is at most the number of bit positions that vary in $A$ and at most the length of the longest distinguishing prefix, but can be far smaller than either.
+For $n$ random keys it is at most $3\log_2 n$ with high probability.
+The algorithm combines the order-preserving sketch of fusion trees with exact rank computation done in batches by radix sorting, and a doubling insertion schedule; no key is ever searched for individually.
+Run alongside the algorithm of Han and Thorup, it sorts every input in expected $O\bigl(n\cdot\min\{1+r(A)/\log n,\ 1+\sqrt{\log(\log U/\log n)}\}\bigr)$ time.
+\end{abstract}
+
+\section{Introduction}
+
+Sorting $n$ integers that each fit in a $w$-bit word is a basic problem on the word RAM.
+Radix sort takes $O(n\lceil w/\log n\rceil)$ time.
+For larger words the best bounds are:
+\begin{itemize}[leftmargin=1.5em]
+\item $O(n\log(w/\log n))$, Kirkpatrick and Reisch~\cite{KR84};
+\item expected $O(n\log\log n)$, Andersson, Hagerup, Nilsson and Raman~\cite{AHNR98};
+\item expected $O(n\sqrt{\log(\log U/\log n)})$ for keys below $U$, Han and Thorup~\cite{HT02}.
+\end{itemize}
+Expected linear time is known for $w\ge\log^{2+\varepsilon}n$~\cite{AHNR98} and for $w=\Omega(\log^{2}n\log\log n)$~\cite{BBN14}.
+Whether integer sorting is possible in linear time for all word sizes is a long-standing open problem.
+
+We study an \emph{adaptive} parameter.
+Adaptive integer sorting has been studied with respect to the number of inversions~\cite{PPT04}.
+Radix and string sorting have been studied with respect to the total length of distinguishing prefixes~\cite{AN94,HT02}.
+We use the number of distinct bit positions at which the keys' binary trie branches.
+
+\begin{definition}
+For distinct words $x,y$ let $\delta(x,y)=\msb(x\oplus y)$, the most significant bit position in which they differ.
+For a set $A$ of words let $\R(A)=\{\delta(x,y): x,y\in A,\ x\neq y\}$ and $r(A)=|\R(A)|$.
+For a multiset these are defined on its distinct values.
+\end{definition}
+
+$\R(A)$ is the set of positions labelling the internal nodes of the Patricia trie of $A$.
+Projecting every key onto these positions preserves the order of $A$ exactly (Lemma~\ref{lem:proj}).
+This is the sketch of Fredman and Willard's fusion trees~\cite{FW93}, which they use for sets of $w^{O(1)}$ keys.
+If $\R(A)$ were known, $A$ could be sorted by radix-sorting $r(A)$-bit codes.
+The difficulty is that $\R(A)$ depends on the sorted order of $A$.
+
+\paragraph{Results.}
+Let $c\ge1$ be a constant.
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Theorem~\ref{thm:main}.} A Las Vegas algorithm sorts every fixed input $A$ with $r(A)\le c\log_2 n$ in expected $O_c(n)$ time and $O(n)$ space, for every $w\ge\log_2 n$. On other inputs it either succeeds in the same time or stops after $O(n)$ work with a certificate that $r(A)>c\log_2 n$. In that case any general sorter can be used.
+\item \textbf{Theorem~\ref{thm:general}.} Without the stopping rule, the expected time is $O(n(1+r(A)/\log n))$ whenever $r(A)\le\sqrt n/\log\log n$.
+\item \textbf{Corollary~\ref{cor:ht}.} Interleaved with Han--Thorup~\cite{HT02}, the expected time for every input with keys below $U$ is
+\[
+O\bigl(n\cdot\min\{1+r(A)/\log n,\ 1+\sqrt{\log(\log U/\log n)}\}\bigr).
+\]
+\end{itemize}
+
+\paragraph{How the parameter compares.}
+\begin{itemize}[leftmargin=1.5em]
+\item $r(A)\le\min\{w,\,n-1\}$, so Theorem~\ref{thm:general} replaces $w$ by $r(A)$ in the radix-sort bound. The results matter when $w\gg\log n$.
+\item $r(A)\le q(A)$, the number of bit positions that vary in $A$. The two can be very different, because bits below a branching point may vary freely (Table~\ref{tab:examples}).
+\item $r(A)$ is at most the length of the longest distinguishing prefix (Proposition~\ref{prop:prefix}). It can be exponentially smaller than the typical one: in the repeated-digit family of Section~\ref{sec:examples}, at least half of the keys have distinguishing prefixes of $\Theta(\log^2 n)$ bits, while $r(A)=\log_2 n$.
+\item For $n$ independent uniform $w$-bit keys with $w\ge3\log_2 n$, $r(A)\le3\log_2 n$ with probability greater than $1-1/n$ (Proposition~\ref{prop:random}).
+\end{itemize}
+
+\paragraph{Technique.}
+\begin{enumerate}[leftmargin=1.5em]
+\item The algorithm sorts a random sample of $n/\log n$ keys by comparisons.
+\item It then inserts the remaining keys in doubling rounds: a sorted set $S$ of size $k$ absorbs $k$ further keys taken in random order.
+\item In each round, the exact rank in $S$ of every new key is computed from its code on $\R(S)$, using the fusion-tree fix-up~\cite{FW93}: one $\msb$ and one recomputed code per key.
+\item The ranks of all new keys are computed \emph{together}, by radix-sorting their short codes and merging them with the codes of $S$.
+\item Because the insertion order is random, the new keys falling between consecutive elements of $S$ form buckets of expected quadratic mass $O(k)$, which insertion sort finishes.
+\end{enumerate}
+Since $\R(S)\subseteq\R(A)$, codes never have more than $r(A)$ bits.
+
+Answering the rank queries one at a time would amount to static predecessor search, which in general needs superconstant time per query with near-linear space~\cite{PT06}.
+The algorithm avoids this by answering all queries of a round together.
+
+\paragraph{Status and request.}
+Every ingredient is classical.
+The contribution is the parameter $r(A)$ and its combination with batched fusion-style ranking.
+We searched the literature on fusion trees, signature sorting, adaptive integer sorting and distinguishing-prefix radix sorting, and found no prior statement of these bounds.
+The search was not exhaustive, and we would be grateful for pointers to related work.
+
+\section{Model and tools}
+
+We use the word RAM with words of $w\ge\log_2 n$ bits and unit-cost addition, subtraction, multiplication, bitwise Boolean operations, shifts, comparisons, and generation of random words.
+Each key occupies one word.
+We use the following standard facts.
+
+\begin{enumerate}[label=(F\arabic*),leftmargin=2.5em]
+\item\label{f:msb} $\msb(z)$ of a word can be computed with $O(1)$ operations~\cite{FW93}.
+\item\label{f:hash} Universal hashing by multiplication~\cite{DHKP97} and static FKS dictionaries~\cite{FKS84}: a dictionary on $k$ given words is built in expected $O(k)$ time and space and answers lookups in $O(1)$ worst-case time.
+\item\label{f:radix} Stable LSD radix sort of $N$ integers of $\ell\le w$ bits, using digits of $d=\max\{1,\lfloor\log_2 N\rfloor\}$ bits, takes $O(\lceil \ell/d\rceil N)$ time and $O(N)$ space.
+\end{enumerate}
+
+For a set $P$ of bit positions $p_1>p_2>\dots>p_{|P|}$, let $\pi_P(x)$ denote the $|P|$-bit integer whose bits, from most to least significant, are the bits of $x$ at $p_1,\dots,p_{|P|}$. Let $\pi_\emptyset(x)=0$.
+
+\begin{lemma}[Sparse bit extraction]\label{lem:extract}
+Let $P$ be a set of $r\ge1$ positions, given as a mask, and let $b\ge1$ be an integer.
+After preprocessing in expected $O(\lceil r/b\rceil\,2^{b}b)$ time and $O(\lceil r/b\rceil\,2^{b})$ space, $\pi_P(x)$ can be computed for any word $x$ in $O(\lceil r/b\rceil)$ time.
+\end{lemma}
+
+\begin{proof}
+Let $m=\lceil r/b\rceil$, and split $P$, in descending order, into $m$ chunks of at most $b$ positions, with masks $M_1,\dots,M_m$.
+For each chunk, enumerate its at most $2^b$ patterns: each pattern is the word obtained by depositing a value of at most $b$ bits into the chunk's positions, which takes $O(b)$ operations.
+Store each pattern in an FKS dictionary~\ref{f:hash}, together with its value.
+To compute $\pi_P(x)$, look up $x\wedge M_j$ in the $j$-th dictionary for each $j$ and concatenate the values with shifts.
+\end{proof}
+
+On processors with a bit-extract instruction (such as \texttt{PEXT}), Lemma~\ref{lem:extract} is unnecessary for $w\le64$.
+
+\section{Branching positions}
+
+\begin{lemma}[Adjacent pairs suffice]\label{lem:adjacent}
+Let $a_1<\dots<a_k$ be distinct words. Then $\R(\{a_1,\dots,a_k\})=\{\delta(a_j,a_{j+1}):1\le j<k\}$.
+Hence, for a sorted set, the mask of $\R$ is $\bigvee_j 2^{\delta(a_j,a_{j+1})}$, computed in $O(k)$ time.
+\end{lemma}
+
+\begin{proof}
+Let $x<z<y$ and $d=\delta(x,y)$.
+Then $x$ and $y$ agree above $d$, $x$ has bit $0$ and $y$ has bit $1$ at $d$, and the words with that common prefix form an interval. So $z$ shares the prefix.
+If $z$ has bit $0$ at $d$ then $\delta(z,y)=d$, otherwise $\delta(x,z)=d$.
+Both $\delta(x,z)$ and $\delta(z,y)$ are at most $d$, since all three words agree above $d$.
+So $\delta(x,y)=\max\{\delta(x,z),\delta(z,y)\}$. By induction, $\delta(a_i,a_j)$ is the largest adjacent value between $i$ and $j$.
+\end{proof}
+
+\begin{lemma}[Exact order-preserving projection]\label{lem:proj}
+If $P\supseteq\R(A)$, then $\pi_P$ is strictly increasing on the distinct elements of $A$.
+\end{lemma}
+
+\begin{proof}
+For $x<y$ in $A$, $d=\delta(x,y)\in P$. The two words agree on every position of $P$ above $d$, and at $d$ the bit of $x$ is $0$ and the bit of $y$ is $1$.
+\end{proof}
+
+Clearly $S\subseteq A$ implies $\R(S)\subseteq\R(A)$.
+
+\begin{proposition}[Distinguishing prefixes]\label{prop:prefix}
+The distinguishing prefix of $x\in A$ is the shortest prefix of the $w$-bit word $x$ that no other element of $A$ shares. If every distinguishing prefix has at most $\ell$ bits, then $r(A)\le\ell$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:adjacent}, every position in $\R(A)$ is $\delta(a_j,a_{j+1})$ for some adjacent pair.
+The distinguishing prefix of $a_j$ must extend down to position $\delta(a_j,a_{j+1})$, so $\delta(a_j,a_{j+1})\ge w-\ell$.
+Hence $\R(A)$ lies among the top $\ell$ positions.
+\end{proof}
+
+\section{Batched exact ranks}
+
+Let $S=\{s_1<\dots<s_k\}$ be distinct, $P=\R(S)$, and $c_t=\pi_P(s_t)$. By Lemma~\ref{lem:proj}, $c_1<\dots<c_k$.
+For a word $x$ let $\rank_S(x)=|\{t: s_t<x\}|$.
+The next lemma is the fusion-node search of~\cite{FW93}, stated for an arbitrary set $S$.
+
+\begin{lemma}\label{lem:rank}
+For any word $x\notin S$, $\rank_S(x)$ is obtained as follows.
+\begin{enumerate}[leftmargin=2em]
+\item Let $p=\pi_P(x)$. Let $y^-$ be the element of $S$ with the largest code $\le p$, and $y^+$ the element with the smallest code $>p$, where these exist.
+\item Let $d=\min\delta(x,y)$ over the one or two elements $y\in\{y^-,y^+\}$.
+\item Let $h$ be $x$ with bits $0,\dots,d$ cleared.
+If bit $d$ of $x$ is $1$, let $e=h+2^d-1$ and output $|\{t:c_t\le\pi_P(e)\}|$.
+Otherwise, let $e=h+2^d$ and output $|\{t:c_t<\pi_P(e)\}|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $d^*=\min_{s\in S}\delta(x,s)$, let $I$ be the set of words that agree with $x$ above $d^*$, and let $B=S\cap I$, which is non-empty.
+Every $s\in B$ differs from $x$ at $d^*$, since otherwise $\delta(x,s)<d^*$. So $B$ lies in the half of $I$ opposite to $x$, and $S$ has no element in $x$'s half.
+
+\emph{(a) Elements outside $I$.} Let $s\in S\setminus I$ and $b\in B$. Since $x$ and $b$ agree above $d^*$, the position $\delta(s,x)$ equals $\delta(s,b)$, which lies in $P$, and $s$, $x$, $b$ agree above it. So $\pi_P(s)$ and $\pi_P(x)$ differ first at the code bit of this position, in the same direction as $s$ and $x$. The same holds for every word that agrees with $x$ above $d^*$, in particular for $e$. Hence the codes of elements of $S$ below $I$ are smaller than $p$ and than $\pi_P(e)$, and those above $I$ are larger.
+
+\emph{(b) A neighbour lies in $B$.} Codes are increasing, and $B$ is a contiguous block of $S$ between the elements below and above $I$. If some code in $B$ is $\le p$, then $y^-\in B$; otherwise $y^+=\min B$. As $\delta(x,y)\ge d^*$ for all $y\in S$, step~2 gives $d=d^*$.
+
+\emph{(c) Counting.} Suppose bit $d$ of $x$ is $1$. Then $B$ lies in the $0$-half of $I$, and $\rank_S(x)=|\{s\in S: s<\min I\}|+|B|$. The word $e$ is the maximum of the $0$-half. Every $s\in B$ agrees with $e$ above and at $d$, and $e$ has only $1$s below $d$, so $\pi_P(s)\le\pi_P(e)$. With (a), $|\{t: c_t\le\pi_P(e)\}|=\rank_S(x)$.
+
+The case where bit $d$ is $0$ is symmetric: $e$ is the minimum of the $1$-half, and every $s\in B$ satisfies $\pi_P(s)\ge\pi_P(e)$.
+\end{proof}
+
+\begin{lemma}[Batching]\label{lem:batch}
+Let $S$ be given in sorted order, with $|S|=k$, and let $N$ query words not in $S$ be given.
+Their ranks in $S$ can be computed in $O\bigl((N+k)\,(1+\lceil |P|/\lfloor\log_2 (N+k)\rfloor\rceil)\bigr)$ time plus $O(N+k)$ evaluations of $\pi_P$, where $P=\R(S)$.
+\end{lemma}
+
+\begin{proof}
+Steps~1 and~3 of Lemma~\ref{lem:rank} need, for each query code $u$, the number of $c_t\le u$ (or $<u$).
+Radix-sort the $N$ query codes, which have $|P|\le w$ bits, together with their query indices~\ref{f:radix}, using digits of $\lfloor\log_2(N+k)\rfloor$ bits. Then merge the sorted list with $c_1<\dots<c_k$.
+Step~2 needs one $\msb$ per query~\ref{f:msb}.
+\end{proof}
+
+\section{The algorithm}
+
+The input is an array of $n$ keys, and $\kappa\in\mathbb{N}\cup\{\infty\}$ is a parameter.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \emph{Deduplicate} with a hash table~\ref{f:hash}, remembering multiplicities. From now on $D$ is the set of distinct values and $n:=|D|$. If $n<16$, sort $D$ directly.
+\item \emph{Random order.} Permute $D$ uniformly at random. Let $n_0=\lceil n/\log_2 n\rceil$ and $n_{i+1}=\min\{2n_i,n\}$, and let $S_i$ be the first $n_i$ elements. So $S_0\subset S_1\subset\dots\subset S_L=D$ with $L\le\lceil\log_2\log_2 n\rceil+1$.
+\item \emph{Seed.} Sort $S_0$ by mergesort.
+\item \emph{Rounds} $i=0,\dots,L-1$, with $S_i$ sorted:
+  \begin{enumerate}[label=(\alph*)]
+  \item Compute the mask of $\R(S_i)$ (Lemma~\ref{lem:adjacent}). Count its set bits by repeatedly clearing the lowest one, stopping after $\kappa+1$. If $r(S_i)>\kappa$, \emph{stop}: this certifies that $r(A)\ge r(S_i)>\kappa$.
+  \item Build the extraction tables for $\R(S_i)$ with $b=\lfloor\tfrac12\log_2 n\rfloor$ (Lemma~\ref{lem:extract}; skip if $\R(S_i)=\emptyset$).
+  \item Compute the ranks in $S_i$ of all keys of $N_i=S_{i+1}\setminus S_i$ (Lemmas~\ref{lem:rank} and~\ref{lem:batch}).
+  \item Distribute $N_i$ into buckets by rank (counting sort), insertion-sort each bucket, and interleave the buckets with $S_i$ to obtain $S_{i+1}$ in sorted order.
+  \end{enumerate}
+\item Restore multiplicities. If the algorithm stopped, sort $D$ with any correct algorithm instead.
+\end{enumerate}
+
+Whenever the rounds complete, the output is correct, because step~4(c) computes exact ranks. Stopping changes only the running time.
+
+\section{Analysis}
+
+\begin{lemma}[Doubling buckets]\label{lem:buckets}
+Fix a round, and let $N=n_{i+1}$ and $k=n_i\ge N/2$. Let $m_1,m_2,\dots$ be the bucket sizes in step~4(d). Then $\E\bigl[\sum_j m_j^2\bigr]\le 2N$.
+\end{lemma}
+
+\begin{proof}
+Condition on the set $S_{i+1}$. As a prefix of a uniform random order, $S_i$ is then a uniform $k$-subset of $S_{i+1}$.
+For $x\in S_{i+1}\setminus S_i$, let $m(x)$ be the size of its bucket. Then $\sum_j m_j^2=\sum_{x}\mathbf 1[x\notin S_i]\,m(x)$.
+If $x\notin S_i$ and $m(x)\ge g$, then some window of $g$ consecutive positions of the sorted $S_{i+1}$ containing $x$ avoids $S_i$. There are at most $g$ such windows, and each avoids $S_i$ with probability $\prod_{t<g}\frac{N-k-t}{N-t}\le 2^{-g}$.
+Hence $\E[\mathbf 1[x\notin S_i]\,m(x)]\le\sum_{g\ge1}g\,2^{-g}=2$, and summing over the $N$ elements gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $c\ge1$ be a constant and $\kappa=\lceil c\log_2 n\rceil$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item On every input, the algorithm either outputs the sorted array or stops. If it stops, $r(A)>\kappa$, and the work done before stopping has expected cost $O_c(n)$.
+\item For every fixed input $A$ with $r(A)\le c\log_2 n$, it never stops, and it runs in expected $O_c(n)$ time and $O(n)$ space, for every word size $w\ge\log_2 n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Deduplication, the permutation and the seed sort take expected $O(n)$ time; the seed sort costs $O(n_0\log n_0)=O(n)$.
+In round $i$, with $r_i=r(S_i)\le\kappa$:
+\begin{itemize}[leftmargin=1.5em]
+\item Step (a) costs $O(n_i+\kappa)$.
+\item Step (b) builds $O(c)$ tables in expected $O(c\sqrt n\log n)$ time.
+\item Step (c) evaluates $\pi$ on $O(n_{i+1})$ words with $O(c)$ lookups each. It runs two radix sorts on codes of at most $\kappa$ bits, with digits of at least $\lfloor\log_2 n_{i+1}\rfloor\ge\tfrac12\log_2 n$ bits; this holds because $n_{i+1}\ge n/\log_2 n$ and $n\ge16$. That is $O(c)$ passes of $O(n_{i+1})$ each.
+\item Step (d) costs $O(n_{i+1})$, plus expected $O(n_{i+1})$ for insertion sort by Lemma~\ref{lem:buckets}.
+\end{itemize}
+The sizes double, so $\sum_i n_{i+1}\le 2n$, and the tables cost $O(c\sqrt n\log n\log\log n)=o(n)$ in total.
+This bounds the work before any stop.
+Part (i) follows from the stopping rule and $S_i\subseteq A$.
+For (ii), $r(S_i)\le r(A)\le\kappa$, so no round stops.
+\end{proof}
+
+\begin{theorem}\label{thm:general}
+With $\kappa=\infty$, for every fixed $A$ with $r(A)\le\sqrt n/\log\log n$, the expected running time is $O(n(1+r(A)/\log n))$ and the space is $O(n)$.
+\end{theorem}
+
+\begin{proof}
+The argument is the same, now with $r_i=r(S_i)\le r(A)$.
+\begin{itemize}[leftmargin=1.5em]
+\item Extraction uses $\lceil r_i/b\rceil=O(1+r(A)/\log n)$ lookups per word.
+\item Each radix sort uses $O(1+r(A)/\log n)$ passes.
+\item The tables cost $O((r_i+\log n)\sqrt n)$ per round, which is $O(n)$ in total under the hypothesis on $r(A)$.
+\item Lemma~\ref{lem:buckets} does not depend on $r$.
+\end{itemize}
+\end{proof}
+
+\begin{proposition}\label{prop:random}
+If $A$ consists of $n$ independent uniform $w$-bit words with $w\ge3\log_2 n$, then $\Pr[r(A)>3\log_2 n]<1/n$.
+\end{proposition}
+
+\begin{proof}
+If no two keys share their top $3\log_2 n$ bits, every $\delta(x,y)$ lies among the top $3\log_2 n$ positions.
+The probability that some pair shares them is at most $\binom n2 n^{-3}<1/n$.
+\end{proof}
+
+\begin{corollary}[Ordered partitions]\label{cor:groups}
+Suppose $A$ is partitioned into ordered groups $G_1<G_2<\dots$ by a procedure with expected cost $O(n)$.
+Running the algorithm in each group with $\kappa_j=\lceil c\log_2|G_j|\rceil$, and mergesort when it stops, takes expected
+\[
+O_c\Bigl(n+\sum_{j:\ r(G_j)>c\log_2|G_j|}|G_j|\log|G_j|\Bigr)
+\]
+time. Since $r(G)\le q(G)$, this bound is never worse than the same certificate stated with the number $q(G)$ of varying bits in place of $r(G)$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}(i), the work in a group before it stops is linear in the group's size.
+\end{proof}
+
+\begin{corollary}[With Han--Thorup]\label{cor:ht}
+Interleave the algorithm of Theorem~\ref{thm:general} step by step with the algorithm of Han and Thorup~\cite{HT02}, and stop at the first to finish. This sorts every fixed input of keys below $U$ in expected time
+\[
+O\Bigl(n\cdot\min\Bigl\{1+\frac{r(A)}{\log n},\ 1+\sqrt{\log\frac{\log U}{\log n}}\Bigr\}\Bigr)
+\]
+and linear space.
+\end{corollary}
+
+\begin{proof}
+Interleaving costs a factor of two.
+If $r(A)\le\sqrt n/\log\log n$, the first term is Theorem~\ref{thm:general} and the second is the bound of~\cite{HT02}.
+Otherwise $w\ge r(A)>(\log n)^3$ for large $n$. In that case the algorithm of~\cite{HT02} runs in expected linear time, since their Lemma~4 invokes the linear-time sorting of~\cite{AHNR98} for $w\ge(\log n)^3$, and the bound holds trivially.
+\end{proof}
+
+\section{Examples and validation}\label{sec:examples}
+
+Let $h=\log_2 n$ and $L=3h$.
+Each family below is a set of $n$ distinct keys, indexed by $i\in\{0,\dots,n-1\}$ with binary digits $i_0,\dots,i_{h-1}$ (least significant first).
+\begin{enumerate}[label=(\Alph*),leftmargin=2em]
+\item\label{fam:digits} \emph{Repeated digits:} $x_i=\sum_{j<h} i_j\,(2^L-1)\,2^{Lj}$, so $w=hL$. Then $\R=\{Lj+L-1: j<h\}$, so $r=h$, while $q=hL$. Every even $i$ differs from $i+1$ only in digit $0$, so at least half of the keys have distinguishing prefixes of $w-L+1=\Theta(\log^2 n)$ bits.
+\item\label{fam:parity} \emph{Rank with odd-parity fill:} $x_i=i\cdot 2^L+[i\text{ odd}]\,(2^L-1)$. Then $\R=\{L,\dots,L+h-1\}$ and $r=h$, while $q=h+L$.
+\item\label{fam:full} \emph{Distinct positions:} the complete binary trie of depth $h$, whose node with breadth-first index $v$ branches at position $w-1-v$, with $w=n-1$; a key has $1$s exactly where its path turns right. Here $r=q=n-1$.
+\end{enumerate}
+In family~\ref{fam:digits} any two distinct keys differ in a whole block of $L$ bits. In family~\ref{fam:parity} any two keys adjacent in sorted order have opposite parity. So in both families every ordered group (a run of consecutive keys) of two or more keys has $q\ge L>c\log n$ for $c<3$. A certificate based on $q$ therefore never applies to them, whereas Theorem~\ref{thm:main} sorts them in linear time.
+Family~\ref{fam:full} shows that $r$ can be as large as $n-1$; there Theorem~\ref{thm:general} gives nothing beyond radix sort.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}p{0.66\textwidth}rr@{}}
+\toprule
+Family ($n=4096$, $h=12$) & $q(A)$ & $r(A)$\\
+\midrule
+\ref{fam:digits} Repeated digits & 432 & 12\\
+\ref{fam:parity} Rank with odd-parity fill & 48 & 12\\
+Two populations: $0,\dots,n-e-1$ and $H,\dots,H+e-1$, with $e=\lfloor n/h\rfloor$, $H=\sum_{j=h+1}^{4h}2^{j}$ & 48 & 13\\
+$h$ one-hot outliers above $2^{150}$ plus $n-h$ random 120-bit keys & 132 & 36\\
+Uniform random, $w=64$ / $256$ / $4096$ & 64 / 256 / 4096 & 24 / 24 / 22\\
+\ref{fam:full} Distinct positions & 4095 & 4095\\
+\bottomrule
+\end{tabular}
+\caption{Number of varying bits $q(A)$ against the number of branching positions $r(A)$, measured on one instance of each family.}
+\label{tab:examples}
+\end{table}
+
+A reference implementation was used only to check logic and operation counts. It is written in Python with arbitrary-precision integers and is available on request. It confirmed the following.
+\begin{itemize}[leftmargin=1.5em]
+\item Lemma~\ref{lem:rank}: all ranks for all $2^{16}-1$ non-empty sets $S\subseteq\{0,1\}^4$ and all 16 query words ($1{,}048{,}560$ cases). Also $102{,}576$ random cases with $w\in\{8,16,64,200\}$, including members of $S$, one-bit neighbours of members, and random words, and $2{,}000$ cases with $|S|=1$.
+\item Lemmas~\ref{lem:adjacent} and~\ref{lem:proj}: $12{,}000$ random sets.
+\item The full algorithm: correct output on all families of Table~\ref{tab:examples} and on 344 small arrays, including duplicates and forced stops.
+\item For $n=2^8,\dots,2^{15}$, the total $\sum_j m_j^2/n$ over all rounds stayed between $2.3$ and $2.7$, below the bound of $4$ implied by Lemma~\ref{lem:buckets}. The total work per key stayed between 21 and 32 elementary steps, with no upward trend.
+\item Uniform random 256-bit keys: $r(A)>3\log_2 n$ in none of 120 arrays.
+\end{itemize}
+
+\section{Discussion and open problems}
+
+\paragraph{When $r(A)$ is large.}
+$r(A)$ counts positions globally. Inputs whose subtrees branch at different positions therefore have large $r(A)$, even when each part is simple.
+Corollary~\ref{cor:groups} helps when a suitable ordered partition is available.
+In general, though, producing such a partition is the splitting problem solved by Han and Thorup~\cite{HT02}.
+A local version of $r$, measured along a decomposition of the trie, would be a natural refinement.
+
+\paragraph{Lower bounds.}
+Theorem~\ref{thm:general} is never worse than radix sort, since $r(A)\le w$, and it beats comparison sorting exactly when $r(A)=o(\log^2 n)$.
+We do not know whether $\Omega(n\cdot r(A)/\log n)$ is necessary for a natural class of algorithms, for instance those that only extract bit positions and radix-sort the results.
+
+\paragraph{Practice.}
+For 64-bit keys the projection is a single \texttt{PEXT}, and $r(A)\le64$.
+We have not studied whether the doubling insertion is competitive with tuned radix sorts and vectorised sorts on inputs with small $r(A)$.
+
+\begin{thebibliography}{99}
+\bibitem{AN94} A.~Andersson and S.~Nilsson. A new efficient radix sort. In \emph{Proc.\ 35th FOCS}, pages 714--721, 1994.
+\bibitem{AHNR98} A.~Andersson, T.~Hagerup, S.~Nilsson, and R.~Raman. Sorting in linear time? \emph{J.\ Comput.\ Syst.\ Sci.}, 57:74--93, 1998.
+\bibitem{BBN14} D.~Belazzougui, G.~S.~Brodal, and J.~S.~Nielsen. Expected linear time sorting for word size $\Omega(\log^2 n\log\log n)$. In \emph{Proc.\ 14th SWAT}, LNCS 8503, pages 26--37, 2014.
+\bibitem{DHKP97} M.~Dietzfelbinger, T.~Hagerup, J.~Katajainen, and M.~Penttonen. A reliable randomized algorithm for the closest-pair problem. \emph{J.\ Algorithms}, 25(1):19--51, 1997.
+\bibitem{FKS84} M.~L.~Fredman, J.~Koml\'os, and E.~Szemer\'edi. Storing a sparse table with $O(1)$ worst case access time. \emph{J.\ ACM}, 31(3):538--544, 1984.
+\bibitem{FW93} M.~L.~Fredman and D.~E.~Willard. Surpassing the information theoretic bound with fusion trees. \emph{J.\ Comput.\ Syst.\ Sci.}, 47:424--436, 1993.
+\bibitem{HT02} Y.~Han and M.~Thorup. Integer sorting in $O(n\sqrt{\log\log n})$ expected time and linear space. In \emph{Proc.\ 43rd FOCS}, pages 135--144, 2002.
+\bibitem{KR84} D.~Kirkpatrick and S.~Reisch. Upper bounds for sorting integers on random access machines. \emph{Theor.\ Comput.\ Sci.}, 28:263--276, 1984.
+\bibitem{PPT04} A.~Pagh, R.~Pagh, and M.~Thorup. On adaptive integer sorting. In \emph{Proc.\ 12th ESA}, LNCS 3221, pages 556--567, 2004.
+\bibitem{PT06} M.~P\v{a}tra\c{s}cu and M.~Thorup. Time-space trade-offs for predecessor search. In \emph{Proc.\ 38th STOC}, pages 232--240, 2006.
+\end{thebibliography}
+
+\end{document}

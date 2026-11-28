@@ -1,0 +1,26 @@
+trees of shapes A and D for (w=4, lam=3, rho=4) coincide: [((0, 3), True), ((0, 4), False), ((3, 4), True)]
+Part A (w=4, lam=3, rho(S)=4, every Q with |X|<=8, shape A): 756736 runs, 1601536 ranks, all equal to bisect
+  instances 1413760, splits 756736, upper instances 657024, lower instances 0 (runs with a lower instance 0), block-leaf instances 657024, single-leaf instances 0, follower records 79488 (runs with followers 79488), answers set in step S4 500992
+  max radix passes per sort 7; max Sigma/K2-bound (shape A) 0.422; max Sigma/K3-bound (shape D) 0.000 (0.000 = shape not run in this part)
+Part A (w=4, lam=3, rho(S)=4, every Q with |X|<=8, shape D): 756736 runs, 1601536 ranks, all equal to bisect
+  instances 1413760, splits 756736, upper instances 657024, lower instances 0 (runs with a lower instance 0), block-leaf instances 657024, single-leaf instances 0, follower records 79488 (runs with followers 79488), answers set in step S4 500992
+  max radix passes per sort 7; max Sigma/K2-bound (shape A) 0.000; max Sigma/K3-bound (shape D) 0.269 (0.000 = shape not run in this part)
+  sets S with rho(S)=4 and 5<=|S|<=7: 17408
+Part A time 149.4 s
+Part B (w=4, lam=2, every S and Q with |X|<=4): 58160 runs, 112480 ranks, all equal to bisect
+  instances 39760, splits 0, upper instances 0, lower instances 0 (runs with a lower instance 0), block-leaf instances 39760, single-leaf instances 0, follower records 0 (runs with followers 0), answers set in step S4 0
+  max radix passes per sort 5; max Sigma/K2-bound (shape A) 0.315; max Sigma/K3-bound (shape D) 0.205
+Part B (w=4, lam=3, every S and Q with |X|<=5): 320240 runs, 767680 ranks, all equal to bisect
+  instances 258160, splits 0, upper instances 0, lower instances 0 (runs with a lower instance 0), block-leaf instances 258160, single-leaf instances 0, follower records 0 (runs with followers 0), answers set in step S4 0
+  max radix passes per sort 7; max Sigma/K2-bound (shape A) 0.353; max Sigma/K3-bound (shape D) 0.222
+Part B time 19.8 s
+Part C (w=5, lam=3, 360 sampled S with rho>=4, every Q with |X|<=8, shape A): 238280 runs, 642840 ranks, all equal to bisect
+  instances 489760, splits 238280, upper instances 216357, lower instances 35123 (runs with a lower instance 34671), block-leaf instances 251480, single-leaf instances 0, follower records 35121 (runs with followers 34337), answers set in step S4 198236
+  max radix passes per sort 7; max Sigma/K2-bound (shape A) 0.450; max Sigma/K3-bound (shape D) 0.000 (0.000 = shape not run in this part)
+Part C (w=5, lam=3, 360 sampled S with rho>=4, every Q with |X|<=8, shape D): 238280 runs, 642840 ranks, all equal to bisect
+  instances 489760, splits 238280, upper instances 216357, lower instances 35123 (runs with a lower instance 34671), block-leaf instances 251480, single-leaf instances 0, follower records 35121 (runs with followers 34337), answers set in step S4 198236
+  max radix passes per sort 7; max Sigma/K2-bound (shape A) 0.000; max Sigma/K3-bound (shape D) 0.294 (0.000 = shape not run in this part)
+  sampled S: 360 (95 with rho = 5); trees of shapes A and D coincide for rho in {4,5}
+Part C time 50.9 s
+total time 220.1 s
+exit 0
